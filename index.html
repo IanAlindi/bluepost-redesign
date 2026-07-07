@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Blue Post Hotel — Kenya's storied garden hotel between the Chania and Thika Falls. Est. 1908.">
+<title>Blue Post Hotel · Rest Between Two Waterfalls</title>
+</head>
+<body>
+<!-- ARTIFACT:START -->
+<style>
+  /* ============ Fonts ============ */
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('assets/fonts/playfair.woff2') format('woff2');
+    font-weight:400 700;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('assets/fonts/playfair-italic.woff2') format('woff2');
+    font-weight:400 700;font-style:italic;font-display:swap;
+  }
+  @font-face{
+    font-family:'Jost';
+    src:url('assets/fonts/jost.woff2') format('woff2');
+    font-weight:300 600;font-style:normal;font-display:swap;
+  }
+
+  /* ============ Tokens ============ */
+  .bp{
+    --ivory:#F2EDE2;
+    --card:#FBF8F1;
+    --ink:#231E15;
+    --ink-2:#2C261B;
+    --bronze:#A97F44;
+    --bronze-deep:#8F6A36;
+    --camel:#C29B62;
+    --stone:#7D7360;
+    --stone-dark:#B5A88E;
+    --line:#DFD5C1;
+    --line-dark:#443C2C;
+    --white:#FFFDF8;
+    --serif:'Playfair Display', 'Bodoni MT', Didot, Georgia, serif;
+    --sans:'Jost', 'Century Gothic', 'Segoe UI', Helvetica, Arial, sans-serif;
+    --radius:10px;
+    --shadow:0 24px 60px -24px rgba(35,30,21,.28);
+    --pad:clamp(76px, 10vw, 132px);
+    color-scheme:light;
+  }
+
+  /* ============ Base ============ */
+  .bp{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  .bp *,.bp *::before,.bp *::after{box-sizing:border-box;margin:0;padding:0}
+  .bp img{display:block;max-width:100%;height:auto}
+  .bp a{color:inherit;text-decoration:none}
+  .bp :focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:3px}
+  .bp ::selection{background:var(--camel);color:var(--white)}
+
+  .bp .wrap{width:min(1180px, 92vw);margin-inline:auto}
+
+  /* type roles */
+  .bp .eyebrow{
+    font-size:12px;font-weight:500;letter-spacing:.30em;text-transform:uppercase;
+    color:var(--bronze);display:flex;align-items:center;gap:14px;
+  }
+  .bp .eyebrow::before{content:"";width:34px;height:1px;background:var(--bronze);flex:none}
+  .bp .eyebrow.center{justify-content:center}
+  .bp .eyebrow.center::after{content:"";width:34px;height:1px;background:var(--bronze);flex:none}
+  .bp h1,.bp h2,.bp h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+  .bp h2{font-size:clamp(34px, 4.2vw, 52px);line-height:1.12;letter-spacing:-.01em}
+  .bp h3{font-size:24px;line-height:1.25}
+  .bp .lede{color:var(--stone);max-width:56ch}
+  .bp em{font-style:italic}
+
+  /* buttons */
+  .bp .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--sans);font-size:13px;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:17px 34px;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .bp .btn svg{width:14px;height:14px;flex:none;transition:transform .25s ease}
+  .bp .btn:hover svg{transform:translateX(4px)}
+  .bp .btn-bronze{background:var(--bronze);color:var(--white)}
+  .bp .btn-bronze:hover{background:var(--bronze-deep)}
+  .bp .btn-ink{background:var(--ink);color:var(--white)}
+  .bp .btn-ink:hover{background:var(--ink-2)}
+  .bp .btn-ghost{border-color:rgba(255,253,248,.55);color:var(--white)}
+  .bp .btn-ghost:hover{border-color:var(--white);background:rgba(255,253,248,.12)}
+  .bp .btn-ghost-dark{border-color:var(--line);color:var(--ink)}
+  .bp .btn-ghost-dark:hover{border-color:var(--bronze);color:var(--bronze-deep)}
+
+  .bp .textlink{
+    font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--bronze-deep);display:inline-flex;align-items:center;gap:9px;
+    border-bottom:1px solid transparent;transition:border-color .2s ease;
+  }
+  .bp .textlink:hover{border-color:var(--bronze-deep)}
+
+  /* reveal on scroll */
+  .bp .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
+  .bp .rv.in{opacity:1;transform:none}
+  .bp .rv.d1{transition-delay:.12s}
+  .bp .rv.d2{transition-delay:.24s}
+  .bp .rv.d3{transition-delay:.36s}
+  @media (prefers-reduced-motion: reduce){
+    .bp .rv{opacity:1;transform:none;transition:none}
+    .bp .btn,.bp .btn svg{transition:none}
+    .bp .play::after{animation:none}
+  }
+
+  /* ============ Nav ============ */
+  .bp .nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  .bp .nav .wrap{
+    display:flex;align-items:center;gap:38px;
+    padding-block:22px;
+  }
+  .bp .nav.solid{background:rgba(242,237,226,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+  .bp .brand{display:flex;flex-direction:column;line-height:1;gap:4px;margin-right:auto}
+  .bp .brand .name{font-family:var(--serif);font-size:26px;color:var(--white);transition:color .3s ease}
+  .bp .brand .sub{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--camel)}
+  .bp .nav.solid .brand .name{color:var(--ink)}
+  .bp .navlinks{display:flex;gap:30px;list-style:none}
+  .bp .navlinks a{
+    font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,253,248,.85);transition:color .25s ease;
+  }
+  .bp .nav.solid .navlinks a{color:var(--ink)}
+  .bp .navlinks a:hover{color:var(--camel)}
+  .bp .nav .btn{padding:13px 26px}
+  .bp .navphone{font-size:13.5px;letter-spacing:.05em;color:rgba(255,253,248,.85)}
+  .bp .nav.solid .navphone{color:var(--stone)}
+  .bp .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .bp .burger span{display:block;width:24px;height:1.5px;background:var(--white);margin-block:6px;transition:background .3s ease}
+  .bp .nav.solid .burger span{background:var(--ink)}
+  .bp .mobilemenu{display:none;background:var(--ivory);border-top:1px solid var(--line);padding:18px 4vw 26px}
+  .bp .mobilemenu a{display:block;padding:11px 0;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .bp .mobilemenu.open{display:block}
+
+  /* ============ Hero ============ */
+  .bp .hero{position:relative;min-height:94vh;display:flex;align-items:center;isolation:isolate}
+  .bp .hero .bg{position:absolute;inset:0;z-index:-2}
+  .bp .hero .bg img{width:100%;height:100%;object-fit:cover}
+  .bp .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(105deg, rgba(24,20,12,.78) 0%, rgba(24,20,12,.45) 46%, rgba(24,20,12,.18) 75%),
+      linear-gradient(to top, rgba(24,20,12,.55), transparent 36%);
+  }
+  .bp .hero .wrap{padding-block:190px 150px}
+  .bp .hero .eyebrow{color:var(--camel)}
+  .bp .hero .eyebrow::before{background:var(--camel)}
+  .bp .hero h1{
+    color:var(--white);
+    font-size:clamp(46px, 7vw, 88px);
+    line-height:1.04;letter-spacing:-.015em;
+    max-width:11ch;margin-top:26px;
+  }
+  .bp .hero p{
+    color:rgba(255,253,248,.82);max-width:47ch;
+    margin-top:26px;font-size:18px;font-weight:300;
+  }
+  .bp .hero .cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:42px}
+
+  /* booking bar */
+  .bp .bookbar{position:relative;z-index:5;margin-top:-62px}
+  .bp .bookbar form{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);
+    display:grid;grid-template-columns:repeat(4, 1fr) auto;
+    padding:12px;gap:0;
+  }
+  .bp .field{padding:14px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+  .bp .field label{font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
+  .bp .field input,.bp .field select{
+    border:0;background:none;font-family:var(--sans);font-weight:400;font-size:15.5px;
+    color:var(--ink);padding:2px 0;
+  }
+  .bp .field :focus-visible{outline-offset:6px}
+  .bp .bookbar .btn{margin:6px 8px 6px 18px;align-self:center}
+
+  /* ============ Sections ============ */
+  .bp section{padding-block:var(--pad)}
+
+  /* about */
+  .bp .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(48px,6vw,96px);align-items:center}
+  .bp .about h2{margin-top:22px}
+  .bp .about .lede{margin-top:24px}
+  .bp .about p + p{margin-top:16px}
+  .bp .stats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(24px,3.4vw,52px);margin-top:46px;justify-content:start}
+  .bp .stat .num{font-family:var(--serif);font-size:clamp(30px,3vw,42px);color:var(--bronze-deep);font-variant-numeric:tabular-nums}
+  .bp .stat .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-top:6px}
+  .bp .about .pic{position:relative}
+  .bp .about .pic img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/4.6;object-fit:cover;width:100%}
+  .bp .about .pic::before{
+    content:"";position:absolute;inset:26px -26px -26px 26px;
+    border:1px solid var(--camel);border-radius:var(--radius);z-index:-1;
+  }
+  .bp .about .pic .tag{
+    position:absolute;left:-30px;bottom:38px;
+    background:var(--ink);color:var(--white);border-radius:var(--radius);
+    padding:20px 26px;box-shadow:var(--shadow);
+  }
+  .bp .about .pic .tag .n{font-family:var(--serif);font-size:30px;color:var(--camel)}
+  .bp .about .pic .tag .l{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone-dark)}
+
+  /* amenity strip */
+  .bp .amenities{border-block:1px solid var(--line);padding-block:30px}
+  .bp .amenities ul{
+    list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
+    gap:18px clamp(26px,4vw,64px);
+  }
+  .bp .amenities li{
+    font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--stone);
+    display:flex;align-items:center;gap:clamp(26px,4vw,64px);
+  }
+  .bp .amenities li + li::before{content:"◆";font-size:6px;color:var(--camel)}
+
+  /* dark why-stay */
+  .bp .why{background:var(--ink);color:var(--white)}
+  .bp .why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,90px);align-items:center}
+  .bp .why .eyebrow{color:var(--camel)}
+  .bp .why .eyebrow::before{background:var(--camel)}
+  .bp .why h2{margin-top:22px;color:var(--white)}
+  .bp .why .lede{color:var(--stone-dark);margin-top:22px}
+  .bp .features{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:44px}
+  .bp .feature h3{font-size:19px;color:var(--white);display:flex;align-items:center;gap:12px}
+  .bp .feature h3 svg{width:22px;height:22px;color:var(--camel);flex:none}
+  .bp .feature p{font-size:14.5px;color:var(--stone-dark);margin-top:9px;line-height:1.6}
+  .bp .why .pic{position:relative}
+  .bp .why .pic img{border-radius:var(--radius);aspect-ratio:4/4.8;object-fit:cover;width:100%}
+  .bp .why .pic .badge{
+    position:absolute;top:-28px;right:-20px;width:118px;height:118px;border-radius:50%;
+    background:var(--camel);color:var(--ink);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;transform:rotate(8deg);
+    box-shadow:var(--shadow);
+  }
+  .bp .why .pic .badge .n{font-family:var(--serif);font-size:30px;line-height:1}
+  .bp .why .pic .badge .l{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;margin-top:5px}
+  .bp .play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:86px;height:86px;border-radius:50%;border:1px solid rgba(255,253,248,.75);
+    background:rgba(24,20,12,.35);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:background .3s ease;
+  }
+  .bp .play::after{
+    content:"";position:absolute;inset:-14px;border-radius:50%;
+    border:1px solid rgba(255,253,248,.35);
+    animation:bp-pulse 2.6s ease-out infinite;
+  }
+  @keyframes bp-pulse{0%{transform:scale(.82);opacity:0}45%{opacity:1}100%{transform:scale(1.12);opacity:0}}
+  .bp .play svg{width:22px;height:22px;color:var(--white);margin-left:4px}
+  .bp .play:hover{background:rgba(169,127,68,.55)}
+  .bp .play .cap{
+    position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);
+    white-space:nowrap;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,253,248,.85);
+  }
+
+  /* day cards */
+  .bp .day{text-align:center}
+  .bp .day h2{margin-top:22px}
+  .bp .day > .wrap > .lede{margin-inline:auto;margin-top:22px}
+  .bp .daycards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,34px);margin-top:64px;align-items:start}
+  .bp .daycard{position:relative;border-radius:var(--radius);overflow:hidden;isolation:isolate;box-shadow:var(--shadow)}
+  .bp .daycard img{aspect-ratio:3/4.1;object-fit:cover;width:100%;transition:transform 1.2s ease}
+  .bp .daycard:hover img{transform:scale(1.05)}
+  .bp .daycard::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(24,20,12,.72), rgba(24,20,12,.08) 55%);
+  }
+  .bp .daycard .word{
+    position:absolute;inset:auto 0 0 0;z-index:2;padding:30px 26px;color:var(--white);
+  }
+  .bp .daycard .word .w{font-family:var(--serif);font-style:italic;font-size:36px}
+  .bp .daycard .word .c{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,248,.8);margin-top:8px}
+  .bp .daycard.mid{transform:translateY(34px)}
+  .bp .day .textlink{margin-top:70px;display:inline-flex}
+
+  /* celebrate */
+  .bp .celebrate .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(48px,6vw,96px);align-items:center}
+  .bp .celebrate .pics{position:relative;padding-bottom:74px}
+  .bp .celebrate .pics .big{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3.4;object-fit:cover;width:100%}
+  .bp .celebrate .pics .small{
+    position:absolute;right:-24px;bottom:0;width:56%;
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    border:6px solid var(--ivory);aspect-ratio:4/2.7;object-fit:cover;
+  }
+  .bp .celebrate h2{margin-top:22px}
+  .bp .celebrate .lede{margin-top:24px}
+  .bp .celebrate ul{list-style:none;margin-top:30px;display:grid;gap:14px}
+  .bp .celebrate li{display:flex;gap:14px;align-items:baseline;font-weight:400;color:var(--ink)}
+  .bp .celebrate li::before{content:"◆";font-size:7px;color:var(--bronze);transform:translateY(-2px)}
+  .bp .celebrate li span{color:var(--stone);font-weight:300}
+  .bp .celebrate .btn{margin-top:40px}
+
+  /* rooms band */
+  .bp .rooms{background:var(--camel)}
+  .bp .rooms .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .bp .rooms .eyebrow{color:var(--ink)}
+  .bp .rooms .eyebrow::before{background:var(--ink)}
+  .bp .rooms h2{color:var(--white);margin-top:22px}
+  .bp .rooms .head p{color:rgba(35,30,21,.72);max-width:44ch;margin-top:14px}
+  .bp .roomcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,32px);margin-top:56px}
+  .bp .roomcard{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .bp .roomcard .ph{overflow:hidden;position:relative}
+  .bp .roomcard .ph img{aspect-ratio:4/2.9;object-fit:cover;width:100%;transition:transform 1.2s ease}
+  .bp .roomcard:hover .ph img{transform:scale(1.05)}
+  .bp .roomcard .ph .chip{
+    position:absolute;top:14px;left:14px;background:rgba(251,248,241,.92);
+    font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-deep);
+    padding:7px 14px;border-radius:999px;
+  }
+  .bp .roomcard .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .bp .roomcard h3{font-size:23px}
+  .bp .roomcard .desc{font-size:14.5px;color:var(--stone);line-height:1.6}
+  .bp .roomcard .meta{
+    display:flex;gap:18px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);
+    border-top:1px solid var(--line);padding-top:16px;margin-top:auto;
+  }
+  .bp .roomcard .meta b{color:var(--ink);font-weight:500}
+  .bp .roomcard .textlink{margin-top:6px}
+
+  /* grounds */
+  .bp .grounds{text-align:center}
+  .bp .grounds h2{margin-top:22px}
+  .bp .groundcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,32px);margin-top:60px;text-align:left}
+  .bp .groundcard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 32px;transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .bp .groundcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .bp .groundcard svg{width:30px;height:30px;color:var(--bronze)}
+  .bp .groundcard h3{margin-top:20px;font-size:21px}
+  .bp .groundcard p{font-size:14.5px;color:var(--stone);margin-top:12px;line-height:1.65}
+
+  /* quote */
+  .bp .quote{background:var(--ink);color:var(--white);text-align:center}
+  .bp .quote .stars{color:var(--camel);letter-spacing:8px;font-size:15px}
+  .bp .quote blockquote{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(24px,3vw,36px);line-height:1.4;max-width:24ch;margin:30px auto 0;
+    text-wrap:balance;
+  }
+  .bp .quote .who{margin-top:28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone-dark)}
+  .bp .quote .who b{color:var(--camel);font-weight:500}
+
+  /* cta banner */
+  .bp .banner{position:relative;isolation:isolate;text-align:center;padding-block:clamp(90px,12vw,150px)}
+  .bp .banner .bg{position:absolute;inset:0;z-index:-2}
+  .bp .banner .bg img{width:100%;height:100%;object-fit:cover}
+  .bp .banner::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(24,20,12,.66)}
+  .bp .banner h2{color:var(--white);font-size:clamp(36px,4.6vw,58px)}
+  .bp .banner p{color:rgba(255,253,248,.85);max-width:46ch;margin:20px auto 0}
+  .bp .banner .btn{margin-top:38px}
+
+  /* footer */
+  .bp footer{background:var(--ink);color:var(--stone-dark);position:relative;overflow:hidden}
+  .bp .news{border-bottom:1px solid var(--line-dark);padding-block:54px}
+  .bp .news .wrap{display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap}
+  .bp .news h3{color:var(--white);font-size:26px;max-width:22ch}
+  .bp .news form{display:flex;gap:0;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:999px;padding:6px;min-width:min(420px,100%)}
+  .bp .news input{
+    flex:1;background:none;border:0;color:var(--white);font-family:var(--sans);
+    font-size:14.5px;padding:10px 20px;min-width:0;
+  }
+  .bp .news input::placeholder{color:var(--stone-dark)}
+  .bp .news .btn{padding:13px 26px}
+  .bp .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(30px,4vw,70px);padding-block:64px}
+  .bp .cols .brandcol .name{font-family:var(--serif);font-size:30px;color:var(--white)}
+  .bp .cols .brandcol .sub{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--camel);margin-top:6px}
+  .bp .cols .brandcol p{font-size:14px;margin-top:20px;max-width:32ch;line-height:1.7}
+  .bp .cols h4{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--white)}
+  .bp .cols ul{list-style:none;margin-top:20px;display:grid;gap:11px}
+  .bp .cols a,.bp .cols li{font-size:14.5px;color:var(--stone-dark)}
+  .bp .cols a:hover{color:var(--camel)}
+  .bp .cols address{font-style:normal;font-size:14.5px;line-height:1.8;margin-top:20px}
+  .bp .legal{border-top:1px solid var(--line-dark);padding-block:26px}
+  .bp .legal .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px}
+  .bp .legal a:hover{color:var(--camel)}
+  .bp .watermark{
+    position:absolute;left:50%;bottom:-.28em;transform:translateX(-50%);
+    font-family:var(--serif);font-size:clamp(90px,17vw,240px);line-height:1;
+    color:rgba(251,248,241,.045);white-space:nowrap;pointer-events:none;user-select:none;
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1080px){
+    .bp .navphone{display:none}
+  }
+  @media (max-width: 960px){
+    .bp .navlinks{display:none}
+    .bp .burger{display:block}
+    .bp .bookbar form{grid-template-columns:1fr 1fr}
+    .bp .field{border-right:0;border-bottom:1px solid var(--line)}
+    .bp .bookbar .btn{grid-column:1/-1;margin:14px 8px 8px;justify-content:center}
+    .bp .about .wrap,.bp .why .wrap,.bp .celebrate .wrap{grid-template-columns:1fr}
+    .bp .about .pic{order:-1}
+    .bp .about .pic::before{display:none}
+    .bp .about .pic .tag{left:18px}
+    .bp .daycards{grid-template-columns:1fr;max-width:480px;margin-inline:auto}
+    .bp .daycard.mid{transform:none}
+    .bp .roomcards,.bp .groundcards{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+    .bp .cols{grid-template-columns:1fr 1fr}
+    .bp .stats{grid-template-columns:repeat(2,auto)}
+    .bp .celebrate .pics .small{right:0}
+    .bp .why .pic .badge{right:6px}
+  }
+  @media (max-width: 560px){
+    .bp .hero .wrap{padding-block:160px 120px}
+    .bp .cols{grid-template-columns:1fr}
+    .bp .nav .btn{display:none}
+  }
+</style>
+
+<div class="bp">
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="navbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Blue Post Hotel — home">
+        <span class="name">Blue Post</span>
+        <span class="sub">Hotel · Est. 1908</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="navlinks">
+          <li><a href="#about">The House</a></li>
+          <li><a href="#rooms">Stay</a></li>
+          <li><a href="#day">Dine</a></li>
+          <li><a href="#celebrate">Celebrate</a></li>
+          <li><a href="#grounds">Explore</a></li>
+        </ul>
+      </nav>
+      <a class="navphone" href="tel:+254721578245">+254 721 578 245</a>
+      <a class="btn btn-bronze" href="#book">Book Now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobilemenu" id="mobilemenu">
+      <a href="#about">The House</a>
+      <a href="#rooms">Stay</a>
+      <a href="#day">Dine</a>
+      <a href="#celebrate">Celebrate</a>
+      <a href="#grounds">Explore</a>
+      <a href="#book">Book Now</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" style="padding-block:0">
+    <div class="bg"><img src="assets/img/hero.jpg" alt="The thatched entrance of Blue Post Hotel surrounded by lush gardens" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow rv in">Thika, Kenya · Since 1908</p>
+      <h1 class="rv in">Rest between two <em>waterfalls.</em></h1>
+      <p class="rv in d1">For over a century, travellers on the road north have stopped at Blue Post —
+        for its gardens above the Chania and Thika Falls, its long lunches under old trees,
+        and rooms that fall asleep to the sound of water.</p>
+      <div class="cta rv in d2">
+        <a class="btn btn-bronze" href="#book">Book Your Stay
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#about">Explore the Grounds</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING BAR ================= -->
+  <div class="bookbar wrap" id="book">
+    <form id="bookform" aria-label="Check availability">
+      <div class="field">
+        <label for="f-in">Check in</label>
+        <input type="date" id="f-in" name="checkin" required>
+      </div>
+      <div class="field">
+        <label for="f-out">Check out</label>
+        <input type="date" id="f-out" name="checkout" required>
+      </div>
+      <div class="field">
+        <label for="f-guests">Guests</label>
+        <select id="f-guests" name="guests">
+          <option>1 guest</option>
+          <option selected>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>Group / event</option>
+        </select>
+      </div>
+      <div class="field" style="border-right:0">
+        <label for="f-room">Room</label>
+        <select id="f-room" name="room">
+          <option selected>Executive</option>
+          <option>Superior</option>
+          <option>Standard</option>
+          <option>Any room</option>
+        </select>
+      </div>
+      <button class="btn btn-ink" type="submit">Check Availability</button>
+    </form>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">The House</p>
+        <h2>A century-old garden hotel above the <em>Chania.</em></h2>
+        <p class="lede">Founded in 1908 as a resting post on the old road north, Blue Post has grown
+          into one of Kenya's most storied country hotels — a low thatched house set in rolling lawns
+          where the Chania and Thika rivers each drop into their own waterfall, moments apart.</p>
+        <p class="lede">Thirty-two rooms look out over the gardens. Six kitchens and bars serve everything
+          from nyama choma by the river to quiet coffee on the terrace. And the falls, floodlit at night,
+          have watched over every table for more than a hundred years.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">1908</div><div class="lbl">Established</div></div>
+          <div class="stat"><div class="num">32</div><div class="lbl">Garden rooms</div></div>
+          <div class="stat"><div class="num">2</div><div class="lbl">Waterfalls</div></div>
+          <div class="stat"><div class="num">6</div><div class="lbl">Bars &amp; kitchens</div></div>
+        </div>
+      </div>
+      <div class="pic rv d1">
+        <img src="assets/img/breakfast.jpg" alt="Breakfast on the garden terrace with the falls beyond">
+        <div class="tag"><div class="n">118</div><div class="l">Years of welcome</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AMENITY STRIP ================= -->
+  <div class="amenities">
+    <ul class="wrap">
+      <li>Two Waterfalls</li>
+      <li>Riverside Gardens</li>
+      <li>Animal Park</li>
+      <li>Conference Halls</li>
+      <li>Free Wi-Fi</li>
+    </ul>
+  </div>
+
+  <!-- ================= WHY STAY ================= -->
+  <section class="why">
+    <div class="wrap">
+      <div class="pic rv">
+        <img src="assets/img/terrace.jpg" alt="The terrace overlooking Chania Falls">
+        <div class="badge"><span class="n">EST</span><span class="l">Nineteen<br>Oh Eight</span></div>
+        <button class="play" type="button" aria-label="Play: a walk through the grounds">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span class="cap">Walk the grounds</span>
+        </button>
+      </div>
+      <div class="rv d1">
+        <p class="eyebrow">Why Blue Post</p>
+        <h2>Every stay, above the falls.</h2>
+        <p class="lede">Forty minutes from Nairobi on the Thika Superhighway — and a world away.
+          Blue Post is where the city comes to breathe: for a night, a wedding, a boardroom
+          retreat, or a long Sunday lunch.</p>
+        <div class="features">
+          <div class="feature">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c-3 4-7 6.5-7 11a7 7 0 0 0 14 0c0-4.5-4-7-7-11z"/></svg>Gardens &amp; falls</h3>
+            <p>Lawns running down to the river, and both the Chania and Thika Falls inside the grounds.</p>
+          </div>
+          <div class="feature">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>Six places to dine</h3>
+            <p>The main restaurant, garden bar, Chania BBQ grounds, Ostrich bar, coffee shop and Sergeants Bar.</p>
+          </div>
+          <div class="feature">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.6L4 8.8l5.6-.6z"/></svg>Celebrations</h3>
+            <p>Weddings on the lawns and conferences in quiet halls, with the falls as the backdrop.</p>
+          </div>
+          <div class="feature">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Around the clock</h3>
+            <p>A 24-hour welcome, free high-speed Wi-Fi, and a team that has hosted generations.</p>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="#rooms" style="margin-top:44px">See Our Rooms</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= YOUR DAY ================= -->
+  <section class="day" id="day">
+    <div class="wrap">
+      <p class="eyebrow center rv">Your Day at Blue Post</p>
+      <h2 class="rv">Slow mornings, long lunches,<br>quiet nights.</h2>
+      <p class="lede rv d1">Come for an hour or stay for the week — the grounds set the pace.</p>
+      <div class="daycards">
+        <figure class="daycard rv">
+          <img src="assets/img/buffet.jpg" alt="The buffet line at the garden restaurant">
+          <figcaption class="word">
+            <div class="w">Savour</div>
+            <div class="c">Nyama choma, buffets &amp; river-side coffee</div>
+          </figcaption>
+        </figure>
+        <figure class="daycard mid rv d1">
+          <img src="assets/img/falls.jpg" alt="Chania Falls dropping into the river pool below">
+          <figcaption class="word">
+            <div class="w">Wander</div>
+            <div class="c">Falls walks &amp; the animal park</div>
+          </figcaption>
+        </figure>
+        <figure class="daycard rv d2">
+          <img src="assets/img/room-standard.jpg" alt="A four-poster bed draped with white nets">
+          <figcaption class="word">
+            <div class="w">Rest</div>
+            <div class="c">Rooms that sleep to the sound of water</div>
+          </figcaption>
+        </figure>
+      </div>
+      <a class="textlink rv" href="#rooms">Plan your stay
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= CELEBRATE ================= -->
+  <section class="celebrate" id="celebrate">
+    <div class="wrap">
+      <div class="pics rv">
+        <img class="big" src="assets/img/gardens.jpg" alt="Garden seating under umbrellas on the lawns">
+        <img class="small" src="assets/img/conference.jpg" alt="A conference room set for a meeting">
+      </div>
+      <div class="rv d1">
+        <p class="eyebrow">Celebrate</p>
+        <h2>Weddings on the lawns, meetings by the <em>river.</em></h2>
+        <p class="lede">A hundred years of hosting has taught us how a good day flows. Say your vows
+          with the falls behind you, or gather the team where the only interruption is birdsong.</p>
+        <ul>
+          <li>Garden ceremonies <span>— riverside lawns &amp; century-old trees</span></li>
+          <li>Receptions &amp; team days <span>— catering from our six kitchens</span></li>
+          <li>Conference halls <span>— daylight rooms for boards &amp; retreats</span></li>
+        </ul>
+        <a class="btn btn-ink" href="#contact">Plan an Event</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROOMS ================= -->
+  <section class="rooms" id="rooms">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <p class="eyebrow">Stay the Night</p>
+          <h2>Choose your room.</h2>
+        </div>
+        <p>Thirty-two rooms across the gardens and the Thika Wing — every one a short walk
+          from breakfast on the terrace.</p>
+      </div>
+      <div class="roomcards">
+        <article class="roomcard rv">
+          <div class="ph">
+            <img src="assets/img/balcony.jpg" alt="A private balcony with woven chairs overlooking the gardens">
+            <span class="chip">Most loved</span>
+          </div>
+          <div class="body">
+            <h3>Executive</h3>
+            <p class="desc">Private balconies over the Chania Falls — fall asleep and wake to the
+              sound of the river.</p>
+            <div class="meta"><span><b>2</b> guests</span><span>Falls balcony</span><span>B&amp;B</span></div>
+            <a class="textlink" href="#book">Reserve
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="roomcard rv d1">
+          <div class="ph">
+            <img src="assets/img/room-exec.jpg" alt="A superior room with a wide bed and warm lamplight">
+          </div>
+          <div class="body">
+            <h3>Superior</h3>
+            <p class="desc">A separate lounge and sleeping area — room to spread out after a long
+              lunch in the gardens.</p>
+            <div class="meta"><span><b>2–3</b> guests</span><span>Lounge area</span><span>B&amp;B</span></div>
+            <a class="textlink" href="#book">Reserve
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="roomcard rv d2">
+          <div class="ph">
+            <img src="assets/img/room-superior.jpg" alt="A standard room with a tan headboard and crisp white linen">
+          </div>
+          <div class="body">
+            <h3>Standard</h3>
+            <p class="desc">Snug, quiet rooms in the Thika Wing — everything you need for a night
+              on the road north.</p>
+            <div class="meta"><span><b>1–2</b> guests</span><span>Thika Wing</span><span>B&amp;B</span></div>
+            <a class="textlink" href="#book">Reserve
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GROUNDS ================= -->
+  <section class="grounds" id="grounds">
+    <div class="wrap">
+      <p class="eyebrow center rv">The Grounds</p>
+      <h2 class="rv">Beyond your door.</h2>
+      <div class="groundcards">
+        <div class="groundcard rv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 3v6c0 4 -3 5 -3 9h6c0-4 3-5 3-9V3M17 3v6c0 4 3 5 3 9h-6"/></svg>
+          <h3>The falls walk</h3>
+          <p>Paths lead from the lawns to the foot of both waterfalls — the Chania beneath the old
+            bridge, and the Thika a short stroll beyond. Floodlit after dark.</p>
+        </div>
+        <div class="groundcard rv d1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 20c2-6 5-9 8-9s6 3 8 9M12 11V7m0 0a2.5 2.5 0 1 0-2.5-2.5"/></svg>
+          <h3>The animal park</h3>
+          <p>Share the gardens with our resident wildlife — a favourite detour for children between
+            lunch and dessert.</p>
+        </div>
+        <div class="groundcard rv d2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 8h12l-1.5 12h-9zM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <h3>The curio shop</h3>
+          <p>African crafts and souvenirs by the entrance — carry a piece of the road north home
+            with you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUOTE ================= -->
+  <section class="quote">
+    <div class="wrap rv">
+      <div class="stars" aria-label="Five star review">★★★★★</div>
+      <blockquote>&ldquo;We came for lunch and stayed until the lights came on over the falls.&rdquo;</blockquote>
+      <p class="who"><b>Njeri</b> · Nairobi — Guest review</p>
+    </div>
+  </section>
+
+  <!-- ================= CTA BANNER ================= -->
+  <section class="banner">
+    <div class="bg"><img src="assets/img/falls.jpg" alt=""></div>
+    <div class="wrap rv">
+      <p class="eyebrow center" style="color:var(--camel)">Blue Post Hotel · Thika</p>
+      <h2>The gardens are waiting.</h2>
+      <p>Forty minutes from Nairobi. A hundred and eighteen years in the making.</p>
+      <a class="btn btn-bronze" href="#book">Book Your Stay</a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contact">
+    <div class="news">
+      <div class="wrap">
+        <h3>News from the gardens, a few times a year.</h3>
+        <form aria-label="Newsletter signup" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='Subscribed ✓';">
+          <input type="email" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn btn-bronze" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="cols wrap">
+      <div class="brandcol">
+        <div class="name">Blue Post</div>
+        <div class="sub">Hotel · Est. 1908</div>
+        <p>A hotel, beautiful lawns, two waterfalls — welcoming travellers on the road north
+          for over a century.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">The House</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#day">Dining</a></li>
+          <li><a href="#celebrate">Weddings &amp; Events</a></li>
+          <li><a href="#grounds">The Grounds</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <address>
+          Off Thika Superhighway,<br>
+          Thika, Kenya<br><br>
+          40 minutes from Nairobi,<br>
+          at the Chania bridge.
+        </address>
+      </div>
+      <div>
+        <h4>Reserve</h4>
+        <ul>
+          <li><a href="tel:+254721578245">+254 721 578 245</a></li>
+          <li><a href="tel:+254725999538">+254 725 999 538</a></li>
+          <li><a href="tel:+254672222241">+254 67 22 22 241</a></li>
+          <li><a href="mailto:reservations@blueposthotel.co.ke">reservations@blueposthotel.co.ke</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <div class="wrap">
+        <span>© <span id="year">2026</span> Blue Post Hotel · Est. 1908 · Thika, Kenya</span>
+        <span><a href="#top">Back to top ↑</a></span>
+      </div>
+    </div>
+    <div class="watermark" aria-hidden="true">Blue Post</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var nav = document.getElementById('navbar');
+  var hero = document.querySelector('.bp .hero');
+  function onScroll(){
+    nav.classList.toggle('solid', window.scrollY > (hero ? hero.offsetHeight - 120 : 300));
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobilemenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    if(open) nav.classList.add('solid'); else onScroll();
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ menu.classList.remove('open'); onScroll(); }
+  });
+
+  // reveal on scroll
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.bp .rv');
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  // booking bar dates + enquiry mailto
+  var inEl = document.getElementById('f-in'), outEl = document.getElementById('f-out');
+  function iso(d){ return d.toISOString().slice(0,10); }
+  var t = new Date(), tm = new Date(Date.now() + 864e5);
+  inEl.value = iso(t); inEl.min = iso(t);
+  outEl.value = iso(tm); outEl.min = iso(tm);
+  document.getElementById('bookform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var g = document.getElementById('f-guests').value;
+    var r = document.getElementById('f-room').value;
+    var subject = 'Reservation enquiry — ' + r + ' room';
+    var body = 'Hello Blue Post,%0D%0A%0D%0AI would like to enquire about availability:%0D%0A'
+      + 'Check in: ' + inEl.value + '%0D%0ACheck out: ' + outEl.value
+      + '%0D%0AGuests: ' + g + '%0D%0ARoom: ' + r + '%0D%0A%0D%0AThank you.';
+    window.location.href = 'mailto:reservations@blueposthotel.co.ke?subject='
+      + encodeURIComponent(subject) + '&body=' + body;
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+<!-- ARTIFACT:END -->
+</body>
+</html>
