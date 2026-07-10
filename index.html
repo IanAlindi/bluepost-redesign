@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Blue Post Hotel — Kenya's storied garden hotel between the Chania and Thika Falls. Est. 1908.">
 <title>Blue Post Hotel · Rest Between Two Waterfalls</title>
+<link rel="icon" type="image/png" href="assets/img/logo-mark.png">
 </head>
 <body>
 <!-- ARTIFACT:START -->
@@ -130,7 +131,9 @@
     padding-block:22px;
   }
   .bp .nav.solid{background:rgba(234,237,238,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-  .bp .brand{display:flex;flex-direction:column;line-height:1;gap:4px;margin-right:auto}
+  .bp .brand{display:flex;align-items:center;gap:13px;margin-right:auto}
+  .bp .brand .mark{width:44px;height:auto;flex:none}
+  .bp .brand .stack{display:flex;flex-direction:column;line-height:1;gap:4px}
   .bp .brand .name{font-family:var(--serif);font-size:26px;color:var(--white);transition:color .3s ease}
   .bp .brand .sub{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--camel)}
   .bp .nav.solid .brand .name{color:var(--ink)}
@@ -382,6 +385,7 @@
   .bp .news input::placeholder{color:var(--stone-dark)}
   .bp .news .btn{padding:13px 26px}
   .bp .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(30px,4vw,70px);padding-block:64px}
+  .bp .cols .brandcol .mark{width:56px;height:auto;margin-bottom:18px}
   .bp .cols .brandcol .name{font-family:var(--serif);font-size:30px;color:var(--white)}
   .bp .cols .brandcol .sub{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--camel);margin-top:6px}
   .bp .cols .brandcol p{font-size:14px;margin-top:20px;max-width:32ch;line-height:1.7}
@@ -434,8 +438,11 @@
   <header class="nav" id="navbar">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Blue Post Hotel — home">
-        <span class="name">Blue Post</span>
-        <span class="sub">Hotel · Est. 1908</span>
+        <img class="mark" src="assets/img/logo-mark.png" alt="" width="63" height="70">
+        <span class="stack">
+          <span class="name">Blue Post</span>
+          <span class="sub">Hotel · Est. 1908</span>
+        </span>
       </a>
       <nav aria-label="Primary">
         <ul class="navlinks">
@@ -768,6 +775,7 @@
     </div>
     <div class="cols wrap">
       <div class="brandcol">
+        <img class="mark" src="assets/img/logo-mark.png" alt="Blue Post Hotel emblem" width="63" height="70">
         <div class="name">Blue Post</div>
         <div class="sub">Hotel · Est. 1908</div>
         <p>A hotel, beautiful lawns, two waterfalls — welcoming travellers on the road north
