@@ -21,6 +21,11 @@
     src:url('assets/fonts/playfair.woff2') format('woff2');
     font-weight:400 700;font-style:normal;font-display:swap;
   }
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('assets/fonts/playfair-italic.woff2') format('woff2');
+    font-weight:400 700;font-style:italic;font-display:swap;
+  }
 
   /* ============ Tokens ============ */
   .bp{
@@ -39,7 +44,7 @@
     --r-md:22px;
     --r-sm:18px;
     --shadow:0 24px 55px -30px rgba(22,38,46,.35);
-    --pad:clamp(70px, 9vw, 120px);
+    --pad:clamp(84px, 10vw, 148px);
     color-scheme:light;
   }
 
@@ -65,9 +70,23 @@
   .bp .wrap{width:min(1180px, 92vw);margin-inline:auto}
   .bp section{padding-block:var(--pad) 0}
 
-  .bp h1,.bp h2{font-weight:500;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
-  .bp h2{font-size:clamp(30px, 3.8vw, 46px)}
-  .bp .sub{color:var(--slate);font-size:15px;line-height:1.7}
+  .bp h1,.bp h2{
+    font-family:var(--serif);font-weight:400;
+    letter-spacing:-.01em;line-height:1.1;text-wrap:balance;
+  }
+  .bp h2{font-size:clamp(34px, 4.2vw, 54px)}
+  .bp h1 em,.bp h2 em{font-style:italic}
+  .bp .sub{color:var(--slate);font-size:15px;line-height:1.75}
+  .bp .eyebrow{
+    display:flex;align-items:center;gap:12px;margin-bottom:22px;
+    font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-deep);
+  }
+  .bp .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold-deep);flex:none}
+
+  /* split-text masks */
+  .bp .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+  .bp .wi{display:inline-block;will-change:transform}
 
   /* pills & buttons */
   .bp .pill{
@@ -75,29 +94,48 @@
     background:var(--paper);color:var(--ink);
     border:1px solid var(--line);border-radius:999px;
     font-size:14px;font-weight:500;padding:8px 8px 8px 22px;
-    transition:border-color .25s ease, transform .25s ease, background .25s ease;
+    transition:border-color .3s ease, background .3s ease;
   }
-  .bp .pill:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .bp .pill:hover{border-color:var(--ink)}
   .bp .pill .arr{
     width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);
     display:inline-flex;align-items:center;justify-content:center;flex:none;
-    transition:background .25s ease,color .25s ease;
+    transition:background .3s ease,color .3s ease,transform .3s ease;
   }
   .bp .pill .arr svg{width:13px;height:13px}
-  .bp .pill:hover .arr{background:var(--gold);color:var(--ink)}
+  .bp .pill:hover .arr{background:var(--gold);color:var(--ink);transform:rotate(45deg)}
   .bp .pill-dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .bp .pill-dark:hover{border-color:var(--ink);background:var(--steel)}
+  .bp .pill-dark:hover{background:var(--steel)}
   .bp .pill-dark .arr{background:var(--gold);color:var(--ink)}
   .bp .pill-dark:hover .arr{background:var(--paper);color:var(--ink)}
-
-  /* reveal */
-  .bp .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
-  .bp .rv.in{opacity:1;transform:none}
-  .bp .rv.d1{transition-delay:.12s}
-  .bp .rv.d2{transition-delay:.24s}
-  @media (prefers-reduced-motion: reduce){
-    .bp .rv{opacity:1;transform:none;transition:none}
+  .bp .quietlink{
+    font-size:14px;font-weight:500;color:var(--slate);
+    border-bottom:1px solid var(--line);padding-bottom:2px;
+    transition:color .25s,border-color .25s;
   }
+  .bp .quietlink:hover{color:var(--ink);border-color:var(--gold-deep)}
+
+  /* ============ Preloader ============ */
+  #loader{
+    position:fixed;inset:0;z-index:200;background:var(--paper);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  }
+  #loader img{width:56px}
+  #loader .ln{font-family:var(--serif);font-size:32px;color:var(--ink)}
+  #loader .le{font-size:10px;font-weight:600;letter-spacing:.44em;text-transform:uppercase;color:var(--gold-deep)}
+
+  /* ============ Cursor ============ */
+  #cur{
+    position:fixed;left:0;top:0;z-index:150;pointer-events:none;
+    width:34px;height:34px;margin:-17px 0 0 -17px;
+  }
+  #cur .ring{
+    width:100%;height:100%;border-radius:50%;
+    border:1.5px solid #fff;mix-blend-mode:difference;
+    transition:transform .35s ease, background .35s ease;
+  }
+  #cur.on .ring{transform:scale(1.8);background:rgba(255,255,255,.18)}
+  @media (pointer:coarse){ #cur{display:none} }
 
   /* ============ Hero shell ============ */
   .bp .shell{padding:14px}
@@ -106,14 +144,13 @@
     min-height:min(93vh, 880px);
     display:flex;flex-direction:column;justify-content:space-between;
   }
-  .bp .hero .bg{position:absolute;inset:0;z-index:-2}
+  .bp .hero .bg{position:absolute;inset:-9% 0;z-index:-2}
   .bp .hero .bg img{width:100%;height:100%;object-fit:cover}
   .bp .hero::after{
     content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(to bottom, rgba(22,38,46,.42), rgba(22,38,46,.12) 42%, rgba(22,38,46,.62));
   }
 
-  /* nav inside hero */
   .bp .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(20px,3.4vw,40px)}
   .bp .brand{display:flex;align-items:center;gap:12px}
   .bp .brand .mark{width:42px;height:auto;flex:none}
@@ -128,7 +165,7 @@
   .bp .pillnav a{
     display:block;padding:9px 20px;border-radius:999px;
     font-size:13.5px;font-weight:500;color:rgba(255,255,255,.85);
-    transition:color .2s ease, background .2s ease;
+    transition:color .25s ease, background .25s ease;
   }
   .bp .pillnav a:hover{color:#fff}
   .bp .pillnav a.active{background:var(--paper);color:var(--ink)}
@@ -144,7 +181,6 @@
   .bp .mobilemenu a{display:block;padding:12px 4px;font-size:15px;font-weight:500;border-bottom:1px solid var(--mist)}
   .bp .mobilemenu a:last-child{border:0}
 
-  /* hero body */
   .bp .hero-note{
     align-self:flex-end;max-width:320px;text-align:right;
     color:rgba(255,255,255,.92);font-size:14px;line-height:1.65;
@@ -152,9 +188,9 @@
   }
   .bp .hero-foot{
     display:flex;justify-content:space-between;align-items:flex-end;gap:36px;
-    padding:0 clamp(20px,3.4vw,44px) clamp(28px,4vw,46px);
+    padding:0 clamp(20px,3.4vw,44px) clamp(34px,4.4vw,52px);
   }
-  .bp .hero h1{color:#fff;font-size:clamp(40px,6.4vw,80px);max-width:13ch}
+  .bp .hero h1{color:#fff;font-size:clamp(44px,6.6vw,86px);max-width:13ch}
   .bp .orbit{display:flex;flex-direction:column;align-items:flex-end;gap:22px;flex:none}
   .bp .steps{position:relative;display:flex;flex-direction:column;gap:24px;padding-right:28px}
   .bp .steps::before{
@@ -171,69 +207,58 @@
     width:clamp(150px,16vw,196px);aspect-ratio:1;border-radius:50%;object-fit:cover;
     border:4px solid rgba(255,255,255,.9);box-shadow:var(--shadow);
   }
+  .bp .cue{
+    position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    width:1.5px;height:46px;overflow:hidden;
+  }
+  .bp .cue::after{
+    content:"";display:block;width:100%;height:100%;background:rgba(255,255,255,.85);
+    animation:cue 2.2s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  @keyframes cue{0%{transform:translateY(-100%)}55%{transform:translateY(0)}100%{transform:translateY(100%)}}
 
-  /* ============ Rooms + calendar ============ */
-  .bp .roomsec .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(36px,5vw,72px);align-items:start}
-  .bp .minirow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .bp .mini{position:relative;border-radius:var(--r-sm);overflow:hidden;isolation:isolate}
-  .bp .mini img{aspect-ratio:4/3.4;object-fit:cover;width:100%;transition:transform 1s ease}
-  .bp .mini:hover img{transform:scale(1.06)}
-  .bp .mini::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(22,38,46,.62), transparent 55%)}
-  .bp .mini .chip{
-    position:absolute;top:12px;left:12px;z-index:2;
-    background:rgba(255,255,255,.92);color:var(--ink);
-    font-size:11px;font-weight:500;padding:6px 13px;border-radius:999px;
+  /* ============ Rooms ============ */
+  .bp .roomsec .head{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(26px,4vw,64px);align-items:end;
   }
-  .bp .mini .nm{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-size:14px;font-weight:500}
-  .bp .roomsec h2{margin-top:40px}
-  .bp .roomsec .sub{margin-top:18px;max-width:52ch}
-  .bp .roomsec .row{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
-  .bp .quietlink{font-size:14px;font-weight:500;color:var(--slate);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
-  .bp .quietlink:hover{color:var(--ink);border-color:var(--ink)}
+  .bp .roomsec .head .right{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+  .bp .roomsec .head .sub{max-width:44ch}
+  .bp .roomcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,28px);margin-top:clamp(38px,5vw,60px)}
+  .bp .roomcard .ph{border-radius:var(--r-md);overflow:hidden;isolation:isolate}
+  .bp .roomcard .ph img{aspect-ratio:4/4.4;object-fit:cover;width:100%;transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
+  .bp .roomcard:hover .ph img{transform:scale(1.07)}
+  .bp .roomcard .meta{
+    display:flex;align-items:center;gap:10px;margin-top:20px;
+    font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);
+  }
+  .bp .roomcard h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-top:8px}
+  .bp .roomcard .desc{font-size:14px;color:var(--slate);line-height:1.7;margin-top:10px;max-width:34ch}
+  .bp .roomcard .quietlink{display:inline-block;margin-top:16px}
 
-  /* calendar */
-  .bp .calcard{
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);
-    padding:clamp(20px,2.4vw,30px);box-shadow:var(--shadow);
+  /* ============ Stats ============ */
+  .bp .stats{
+    border-block:1px solid var(--mist);margin-top:var(--pad);
+    display:grid;grid-template-columns:repeat(4,1fr);
   }
-  .bp .calcard h3{font-size:20px;font-weight:500;letter-spacing:-.02em;max-width:18ch}
-  .bp .calhead{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
-  .bp .calhead .m{font-size:15px;font-weight:600}
-  .bp .calhead .navb{display:flex;gap:8px}
-  .bp .calhead button{
-    width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
-    display:flex;align-items:center;justify-content:center;color:var(--ink);
-  }
-  .bp .calhead button:hover{border-color:var(--ink)}
-  .bp .calhead button svg{width:13px;height:13px}
-  .bp .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
-  .bp .calgrid .wd{font-size:11px;font-weight:600;color:var(--slate);text-align:center;padding:6px 0;text-transform:uppercase;letter-spacing:.06em}
-  .bp .calgrid .d{
-    aspect-ratio:1;display:flex;align-items:center;justify-content:center;
-    font-size:13px;font-weight:500;border-radius:50%;border:0;background:none;color:var(--ink);
-  }
-  .bp .calgrid .d:not(:disabled):hover{background:var(--mist)}
-  .bp .calgrid .d:disabled{color:var(--line);cursor:default}
-  .bp .calgrid .d.today{box-shadow:inset 0 0 0 1.5px var(--gold-deep)}
-  .bp .calgrid .d.inrange{background:var(--mist);border-radius:0}
-  .bp .calgrid .d.sel{background:var(--gold);color:var(--ink);border-radius:50%}
-  .bp .calfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;flex-wrap:wrap}
-  .bp .calsel{font-size:13.5px;color:var(--slate)}
-  .bp .calsel b{color:var(--ink);font-weight:600}
+  .bp .stat{padding:clamp(28px,3.6vw,44px) 20px;text-align:center;border-left:1px solid var(--mist)}
+  .bp .stat:first-child{border-left:0}
+  .bp .stat .num{font-family:var(--serif);font-size:clamp(34px,4vw,52px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .bp .stat .lbl{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--slate);margin-top:12px}
 
   /* ============ Facilities ============ */
   .bp .fac .head{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(26px,4vw,60px);align-items:end}
   .bp .fac .head .sub{max-width:36ch}
+  .bp .fac .head h2{text-align:right}
   .bp .fan{
     display:flex;justify-content:center;align-items:flex-end;
-    margin-top:clamp(40px,6vw,76px);padding-bottom:44px;
+    margin-top:clamp(44px,6vw,80px);padding-bottom:48px;
   }
   .bp .fitem{
     --r:0deg; --y:0px;
     position:relative;flex:none;width:clamp(150px,16.5vw,210px);
     border-radius:999px;overflow:hidden;isolation:isolate;box-shadow:var(--shadow);
     transform:rotate(var(--r)) translateY(var(--y));
-    transition:transform .45s ease;
+    transition:transform .5s cubic-bezier(.2,.6,.2,1);
   }
   .bp .fitem:hover{transform:rotate(var(--r)) translateY(calc(var(--y) - 16px));z-index:9}
   .bp .fitem img{height:clamp(280px,30vw,350px);width:100%;object-fit:cover}
@@ -248,7 +273,7 @@
   .bp .fitem.c{z-index:3}
   .bp .f4{--r:5deg;--y:13px;z-index:2;margin-left:-24px}
   .bp .f5{--r:10deg;--y:42px;z-index:1;margin-left:-24px}
-  .bp .fac .more{text-align:center;margin-top:26px}
+  .bp .fac .more{text-align:center;margin-top:28px}
 
   /* ============ Around ============ */
   .bp .around .head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4vw,60px);align-items:end}
@@ -256,19 +281,20 @@
   .bp .around .head .sub{max-width:40ch}
   .bp .masonry{
     display:grid;grid-template-columns:1.15fr .85fr 1fr;grid-template-rows:265px 265px;
-    gap:16px;margin-top:clamp(36px,5vw,56px);
+    gap:16px;margin-top:clamp(38px,5vw,58px);
   }
-  .bp .masonry a{border-radius:var(--r-md);overflow:hidden;display:block}
-  .bp .masonry img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
-  .bp .masonry a:hover img{transform:scale(1.05)}
+  .bp .masonry a{border-radius:var(--r-md);overflow:hidden;display:block;position:relative;isolation:isolate}
+  .bp .masonry img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
   .bp .masonry .tall{grid-row:1/3}
 
   /* ============ Words ============ */
   .bp .words{text-align:center}
-  .bp .words .sub{max-width:52ch;margin:16px auto 0}
+  .bp .words .sub{max-width:52ch;margin:18px auto 0}
+  .bp .words .eyebrow{justify-content:center}
+  .bp .words .eyebrow::after{content:"";width:28px;height:1px;background:var(--gold-deep);flex:none}
   .bp .tcar{
     display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:38px max(calc((100vw - 1180px)/2), 4vw) 16px;
+    padding:40px max(calc((100vw - 1180px)/2), 4vw) 16px;
     scrollbar-width:none;
   }
   .bp .tcar::-webkit-scrollbar{display:none}
@@ -276,11 +302,12 @@
     flex:0 0 300px;scroll-snap-align:center;text-align:left;
     background:var(--paper);border:1px solid var(--line);border-radius:20px;
     padding:26px;box-shadow:0 20px 44px -30px rgba(22,38,46,.30);
-    transition:transform .4s ease;
+    transform:rotate(var(--tilt,0deg));
+    transition:transform .45s cubic-bezier(.2,.6,.2,1);
   }
-  .bp .tcard:nth-child(odd){transform:rotate(-1.5deg)}
-  .bp .tcard:nth-child(even){transform:rotate(1.4deg)}
-  .bp .tcard:hover{transform:rotate(0)}
+  .bp .tcard:nth-child(odd){--tilt:-1.5deg}
+  .bp .tcard:nth-child(even){--tilt:1.4deg}
+  .bp .tcard:hover{--tilt:0deg}
   .bp .tcard .loc{font-size:12.5px;color:var(--slate);font-weight:500}
   .bp .tcard p{font-size:14.5px;line-height:1.65;margin-top:14px;min-height:120px}
   .bp .tcard .gwho{display:flex;align-items:center;gap:11px;margin-top:18px}
@@ -293,13 +320,35 @@
   .bp .tarrows button{
     width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
     display:flex;align-items:center;justify-content:center;color:var(--ink);
-    transition:border-color .2s ease;
+    transition:border-color .25s ease;
   }
   .bp .tarrows button:hover{border-color:var(--ink)}
   .bp .tarrows svg{width:14px;height:14px}
 
+  /* ============ Marquee ============ */
+  .bp .marq{
+    overflow:hidden;border-block:1px solid var(--mist);
+    margin-top:var(--pad);padding:30px 0;
+  }
+  .bp .marq .track{
+    display:flex;gap:0;white-space:nowrap;width:max-content;
+    animation:marq 48s linear infinite;
+  }
+  .bp .marq:hover .track{animation-play-state:paused}
+  .bp .marq span{
+    font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);color:var(--ink);
+    display:inline-flex;align-items:center;gap:34px;padding-right:34px;
+  }
+  .bp .marq span i{font-style:italic;color:var(--slate)}
+  .bp .marq span::after{content:"◆";font-size:8px;color:var(--gold)}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .bp .marq .track{animation:none}
+    .bp .cue::after{animation:none}
+  }
+
   /* ============ Footer ============ */
-  .bp footer{border-top:1px solid var(--mist);margin-top:var(--pad);padding-top:64px}
+  .bp footer{padding-top:clamp(56px,7vw,84px)}
   .bp .cols{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1fr;gap:clamp(28px,4vw,64px)}
   .bp .cols .brandcol .bhead{display:flex;align-items:center;gap:12px}
   .bp .cols .brandcol .mark{width:46px;height:auto}
@@ -322,12 +371,16 @@
     .bp .burger{display:block}
   }
   @media (max-width: 900px){
-    .bp .roomsec .wrap{grid-template-columns:1fr}
-    .bp .fac .head,.bp .around .head{grid-template-columns:1fr}
+    .bp .roomsec .head,.bp .fac .head,.bp .around .head{grid-template-columns:1fr}
+    .bp .fac .head h2{text-align:left}
     .bp .cols{grid-template-columns:1fr 1fr}
     .bp .hero-foot{flex-direction:column;align-items:flex-start;gap:28px}
     .bp .orbit{flex-direction:row;align-items:center;gap:18px}
     .bp .steps{display:none}
+    .bp .stats{grid-template-columns:1fr 1fr}
+    .bp .stat:nth-child(3){border-left:0}
+    .bp .stat{border-top:1px solid var(--mist)}
+    .bp .stat:nth-child(-n+2){border-top:0}
   }
   @media (max-width: 760px){
     .bp .fan{justify-content:flex-start;overflow-x:auto;gap:12px;padding-inline:4vw;scrollbar-width:none}
@@ -336,16 +389,24 @@
     .bp .masonry{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
     .bp .masonry .tall{grid-row:auto}
     .bp .masonry .big{grid-column:1/-1}
+    .bp .roomcards{grid-template-columns:1fr;max-width:440px;margin-inline:auto}
+    .bp .roomcard .ph img{aspect-ratio:4/3}
   }
   @media (max-width: 560px){
     .bp .nav .pill{display:none}
-    .bp .minirow{grid-template-columns:1fr}
-    .bp .mini img{aspect-ratio:16/8}
     .bp .cols{grid-template-columns:1fr}
     .bp .masonry{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:230px}
     .bp .masonry .big{grid-column:auto}
   }
 </style>
+
+<div id="loader" aria-hidden="true">
+  <img src="assets/img/logo-mark.png" alt="">
+  <div class="ln">Blue Post</div>
+  <div class="le">Est. 1908 · Thika</div>
+</div>
+
+<div id="cur" aria-hidden="true"><div class="ring"></div></div>
 
 <div class="bp" id="top">
 
@@ -354,7 +415,7 @@
     <section class="hero" style="padding-block:0">
       <div class="bg"><img src="assets/img/hero.jpg" alt="The thatched entrance of Blue Post Hotel surrounded by lush gardens" fetchpriority="high"></div>
 
-      <header class="nav">
+      <header class="nav" data-intro>
         <a class="brand" href="#top" aria-label="Blue Post Hotel — home">
           <img class="mark" src="assets/img/logo-mark.png" alt="" width="63" height="70">
           <span class="stack">
@@ -363,7 +424,7 @@
           </span>
         </a>
         <nav aria-label="Primary">
-          <ul class="pillnav">
+          <ul class="pillnav" id="pillnav">
             <li><a class="active" href="#top">Home</a></li>
             <li><a href="#rooms">Rooms</a></li>
             <li><a href="#facilities">Facilities</a></li>
@@ -371,20 +432,20 @@
             <li><a href="#words">Guests</a></li>
           </ul>
         </nav>
-        <a class="pill" href="#rooms">Booking
+        <button class="pill" type="button" data-book>Booking
           <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
+        </button>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span>
         </button>
       </header>
 
-      <p class="hero-note rv in">Est. 1908 — rolling lawns, two waterfalls and a century
+      <p class="hero-note" data-intro>Est. 1908 — rolling lawns, two waterfalls and a century
         of long lunches, forty minutes from Nairobi.</p>
 
       <div class="hero-foot">
-        <h1 class="rv in">Rest between two waterfalls.</h1>
-        <div class="orbit rv in d1" aria-hidden="true">
+        <h1 data-split>Rest between two <em>waterfalls.</em></h1>
+        <div class="orbit" data-intro aria-hidden="true">
           <div class="steps">
             <div class="step">Savour</div>
             <div class="step">Wander</div>
@@ -393,6 +454,7 @@
           <img class="disc" src="assets/img/breakfast.jpg" alt="">
         </div>
       </div>
+      <div class="cue" aria-hidden="true"></div>
     </section>
   </div>
   <div class="mobilemenu" id="mobilemenu">
@@ -403,69 +465,69 @@
     <a href="#contact">Contact</a>
   </div>
 
-  <!-- ================= ROOMS + CALENDAR ================= -->
+  <!-- ================= ROOMS ================= -->
   <section class="roomsec" id="rooms">
     <div class="wrap">
-      <div class="rv">
-        <div class="minirow">
-          <a class="mini" href="#book">
-            <img src="assets/img/balcony.jpg" alt="Executive room balcony overlooking the gardens">
-            <span class="chip">Detail</span>
-            <span class="nm">Executive Room</span>
-          </a>
-          <a class="mini" href="#book">
-            <img src="assets/img/room-exec.jpg" alt="Superior room with a wide bed and warm lamplight">
-            <span class="chip">Detail</span>
-            <span class="nm">Superior Room</span>
-          </a>
-          <a class="mini" href="#book">
-            <img src="assets/img/room-superior.jpg" alt="Standard room in the Thika Wing">
-            <span class="chip">Detail</span>
-            <span class="nm">Standard Room</span>
-          </a>
+      <div class="head">
+        <div data-rv>
+          <p class="eyebrow">Stay the night</p>
+          <h2 data-split>Choose the best room for your <em>perfect stay.</em></h2>
         </div>
-        <h2>Choose the best room<br>for your perfect stay.</h2>
-        <p class="sub">Thirty-two rooms across the gardens and the Thika Wing — executive balconies
-          over the Chania Falls, superior rooms with their own lounge, and snug standards for a
-          night on the road north. Every one a short walk from breakfast on the terrace.</p>
-        <div class="row">
+        <div class="right" data-rv>
+          <p class="sub">Thirty-two rooms across the gardens and the Thika Wing — every one a short
+            walk from breakfast on the terrace, and the falls floodlit below.</p>
           <button class="pill pill-dark" type="button" data-book>Booking
             <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
           </button>
-          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke">Ask about group &amp; event rates</a>
         </div>
       </div>
+      <div class="roomcards">
+        <article class="roomcard" data-rv>
+          <div class="ph"><img src="assets/img/balcony.jpg" alt="Executive room balcony overlooking the gardens"></div>
+          <div class="meta">Falls balcony · 2 guests</div>
+          <h3>Executive</h3>
+          <p class="desc">Private balconies over the Chania — fall asleep and wake to the sound
+            of the river.</p>
+          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke?subject=Executive%20room%20enquiry">Reserve Executive</a>
+        </article>
+        <article class="roomcard" data-rv>
+          <div class="ph"><img src="assets/img/room-exec.jpg" alt="Superior room with a wide bed and warm lamplight"></div>
+          <div class="meta">Lounge &amp; sleeping area · 2–3 guests</div>
+          <h3>Superior</h3>
+          <p class="desc">A separate lounge to spread out in after a long lunch under the trees.</p>
+          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke?subject=Superior%20room%20enquiry">Reserve Superior</a>
+        </article>
+        <article class="roomcard" data-rv>
+          <div class="ph"><img src="assets/img/room-superior.jpg" alt="Standard room in the Thika Wing"></div>
+          <div class="meta">Thika Wing · 1–2 guests</div>
+          <h3>Standard</h3>
+          <p class="desc">Snug, quiet rooms — everything you need for a night on the road north.</p>
+          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke?subject=Standard%20room%20enquiry">Reserve Standard</a>
+        </article>
+      </div>
+    </div>
 
-      <div class="calcard rv d1" id="book">
-        <h3>Check availability on the calendar</h3>
-        <div class="calhead">
-          <span class="m" id="calmonth">July 2026</span>
-          <span class="navb">
-            <button type="button" id="calprev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <button type="button" id="calnext" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-          </span>
-        </div>
-        <div class="calgrid" id="calgrid" role="grid" aria-label="Availability calendar"></div>
-        <div class="calfoot">
-          <span class="calsel" id="calsel">Pick a check-in and check-out date</span>
-          <button class="pill pill-dark" type="button" data-book>Enquire
-            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </button>
-        </div>
-      </div>
+    <!-- stats -->
+    <div class="stats">
+      <div class="stat" data-rv><div class="num" data-n="1908" data-from="1860">1908</div><div class="lbl">Established</div></div>
+      <div class="stat" data-rv><div class="num" data-n="32">32</div><div class="lbl">Garden rooms</div></div>
+      <div class="stat" data-rv><div class="num" data-n="2">2</div><div class="lbl">Waterfalls</div></div>
+      <div class="stat" data-rv><div class="num" data-n="6">6</div><div class="lbl">Bars &amp; kitchens</div></div>
     </div>
   </section>
 
   <!-- ================= FACILITIES ================= -->
   <section class="fac" id="facilities">
     <div class="wrap">
-      <div class="head rv">
-        <p class="sub">Six places to eat and drink — from the main restaurant to the Sergeants Bar —
-          plus conference halls, riverside lawns and paths down to the water.</p>
-        <h2>Premier facilities and<br>guest services.</h2>
+      <div class="head">
+        <p class="sub" data-rv>Six places to eat and drink — from the main restaurant to the
+          Sergeants Bar — plus conference halls, riverside lawns and paths down to the water.</p>
+        <div data-rv>
+          <h2 data-split>Premier facilities and <em>guest services.</em></h2>
+        </div>
       </div>
     </div>
-    <div class="fan rv">
+    <div class="fan" id="fan">
       <figure class="fitem f1">
         <img src="assets/img/buffet.jpg" alt="The buffet line at the garden restaurant">
         <figcaption>Garden Restaurant</figcaption>
@@ -487,7 +549,7 @@
         <figcaption>Falls Terrace</figcaption>
       </figure>
     </div>
-    <div class="more rv">
+    <div class="more" data-rv>
       <a class="pill" href="#around">See All
         <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
       </a>
@@ -497,9 +559,12 @@
   <!-- ================= AROUND ================= -->
   <section class="around" id="around">
     <div class="wrap">
-      <div class="head rv">
-        <h2>Experience the sights<br>around Blue Post.</h2>
-        <div class="right">
+      <div class="head">
+        <div data-rv>
+          <p class="eyebrow">The grounds</p>
+          <h2 data-split>Experience the sights <em>around Blue Post.</em></h2>
+        </div>
+        <div class="right" data-rv>
           <p class="sub">Both waterfalls are inside the grounds — the Chania beneath the old bridge,
             the Thika a stroll beyond — with the animal park and curio shop between them.</p>
           <a class="pill" href="#contact">More Info
@@ -507,7 +572,7 @@
           </a>
         </div>
       </div>
-      <div class="masonry rv">
+      <div class="masonry" id="masonry">
         <a class="tall big" href="#top"><img src="assets/img/hero.jpg" alt="The gardens and thatched entrance"></a>
         <a href="#facilities"><img src="assets/img/terrace.jpg" alt="The terrace above the falls"></a>
         <a href="#facilities"><img src="assets/img/falls.jpg" alt="Chania Falls"></a>
@@ -518,10 +583,10 @@
 
   <!-- ================= WORDS ================= -->
   <section class="words" id="words">
-    <div class="wrap rv">
-      <h2>The words of our guests.</h2>
-      <p class="sub">Food, views and the sound of water — what people remember
-        after a stay at Blue Post.</p>
+    <div class="wrap" data-rv>
+      <p class="eyebrow">Guest words</p>
+      <h2 data-split>What our guests <em>remember.</em></h2>
+      <p class="sub">Food, views and the sound of water — a century of stays at Blue Post.</p>
     </div>
     <div class="tcar" id="tcar">
       <article class="tcard">
@@ -561,11 +626,21 @@
     </div>
   </section>
 
+  <!-- ================= MARQUEE ================= -->
+  <div class="marq" aria-hidden="true">
+    <div class="track">
+      <span>Blue Post Hotel</span><span><i>Est. 1908</i></span><span>Two Waterfalls</span><span><i>Thika, Kenya</i></span>
+      <span>Blue Post Hotel</span><span><i>Est. 1908</i></span><span>Two Waterfalls</span><span><i>Thika, Kenya</i></span>
+      <span>Blue Post Hotel</span><span><i>Est. 1908</i></span><span>Two Waterfalls</span><span><i>Thika, Kenya</i></span>
+      <span>Blue Post Hotel</span><span><i>Est. 1908</i></span><span>Two Waterfalls</span><span><i>Thika, Kenya</i></span>
+    </div>
+  </div>
+
   <!-- ================= FOOTER ================= -->
   <footer id="contact">
     <div class="wrap">
       <div class="cols">
-        <div class="brandcol">
+        <div class="brandcol" data-rv>
           <div class="bhead">
             <img class="mark" src="assets/img/logo-mark.png" alt="Blue Post Hotel emblem" width="63" height="70">
             <div>
@@ -576,7 +651,7 @@
           <p>A hotel, beautiful lawns, two waterfalls — welcoming travellers on the road north
             for over a century. Off Thika Superhighway at the Chania bridge, Thika, Kenya.</p>
         </div>
-        <div>
+        <div data-rv>
           <h4>Explore</h4>
           <ul>
             <li><a href="#rooms">Rooms</a></li>
@@ -585,7 +660,7 @@
             <li><a href="#words">Guest Words</a></li>
           </ul>
         </div>
-        <div>
+        <div data-rv>
           <h4>Reserve</h4>
           <ul>
             <li><a href="tel:+254721578245">+254 721 578 245</a></li>
@@ -593,7 +668,7 @@
             <li><a href="mailto:reservations@blueposthotel.co.ke">reservations@blueposthotel.co.ke</a></li>
           </ul>
         </div>
-        <div>
+        <div data-rv>
           <h4>Keep in Touch</h4>
           <ul>
             <li><a href="#top">Instagram</a></li>
@@ -611,9 +686,17 @@
 
 </div>
 
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
 <script>
 (function(){
-  /* mobile menu */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var hasGsap = typeof gsap !== 'undefined';
+  var loader = document.getElementById('loader');
+
+  /* ---------- basics that never depend on GSAP ---------- */
   var burger = document.getElementById('burger');
   var menu = document.getElementById('mobilemenu');
   burger.addEventListener('click', function(){
@@ -624,104 +707,199 @@
     if(e.target.tagName === 'A') menu.classList.remove('open');
   });
 
-  /* reveal on scroll */
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els = document.querySelectorAll('.bp .rv');
-  if(reduce || !('IntersectionObserver' in window)){
-    els.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
-    els.forEach(function(el){ io.observe(el); });
-  }
-
-  /* testimonial arrows */
   var tcar = document.getElementById('tcar');
   document.getElementById('tprev').addEventListener('click', function(){ tcar.scrollBy({left:-330, behavior:'smooth'}); });
   document.getElementById('tnext').addEventListener('click', function(){ tcar.scrollBy({left:330, behavior:'smooth'}); });
 
-  /* ---- availability calendar ---- */
-  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var WD = ['M','T','W','T','F','S','S'];
-  var today = new Date(); today.setHours(0,0,0,0);
-  var view = new Date(today.getFullYear(), today.getMonth(), 1);
-  var selStart = null, selEnd = null;
-  var grid = document.getElementById('calgrid');
-  var monthEl = document.getElementById('calmonth');
-  var selEl = document.getElementById('calsel');
-
-  function fmt(d){ return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,3) + ' ' + d.getFullYear(); }
-  function iso(d){
-    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  }
-
-  function render(){
-    monthEl.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
-    grid.innerHTML = '';
-    WD.forEach(function(w){
-      var el = document.createElement('span'); el.className = 'wd'; el.textContent = w; grid.appendChild(el);
-    });
-    var firstDow = (new Date(view.getFullYear(), view.getMonth(), 1).getDay() + 6) % 7; /* Monday start */
-    for(var b = 0; b < firstDow; b++){ grid.appendChild(document.createElement('span')); }
-    var days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
-    for(var i = 1; i <= days; i++){
-      var d = new Date(view.getFullYear(), view.getMonth(), i);
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'd'; btn.textContent = i;
-      if(d < today) btn.disabled = true;
-      if(d.getTime() === today.getTime()) btn.classList.add('today');
-      if(selStart && d.getTime() === selStart.getTime()) btn.classList.add('sel');
-      if(selEnd && d.getTime() === selEnd.getTime()) btn.classList.add('sel');
-      if(selStart && selEnd && d > selStart && d < selEnd) btn.classList.add('inrange');
-      (function(dd){
-        btn.addEventListener('click', function(){
-          if(!selStart || (selStart && selEnd)){ selStart = dd; selEnd = null; }
-          else if(dd > selStart){ selEnd = dd; }
-          else { selStart = dd; selEnd = null; }
-          update();
-        });
-      })(d);
-      grid.appendChild(btn);
-    }
-  }
-
-  function update(){
-    render();
-    if(selStart && selEnd){
-      var nights = Math.round((selEnd - selStart) / 864e5);
-      selEl.innerHTML = '<b>' + fmt(selStart) + ' → ' + fmt(selEnd) + '</b> · ' + nights + (nights === 1 ? ' night' : ' nights');
-    } else if(selStart){
-      selEl.innerHTML = 'Check in <b>' + fmt(selStart) + '</b> — now pick check-out';
-    } else {
-      selEl.textContent = 'Pick a check-in and check-out date';
-    }
-  }
-
-  document.getElementById('calprev').addEventListener('click', function(){
-    view = new Date(view.getFullYear(), view.getMonth()-1, 1); render();
-  });
-  document.getElementById('calnext').addEventListener('click', function(){
-    view = new Date(view.getFullYear(), view.getMonth()+1, 1); render();
-  });
-
-  /* booking enquiry (all [data-book] buttons) */
   function enquire(){
-    var s = selStart || today;
-    var e = selEnd || new Date(s.getTime() + 864e5);
-    var subject = 'Reservation enquiry — Blue Post Hotel';
+    var s = new Date(); s.setDate(s.getDate() + 1);
+    var e = new Date(s.getTime() + 864e5);
+    function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
     var body = 'Hello Blue Post,%0D%0A%0D%0AI would like to enquire about availability:%0D%0A'
-      + 'Check in: ' + iso(s) + '%0D%0ACheck out: ' + iso(e)
-      + '%0D%0AGuests: 2%0D%0A%0D%0AThank you.';
+      + 'Check in: ' + iso(s) + '%0D%0ACheck out: ' + iso(e) + '%0D%0AGuests: 2%0D%0A%0D%0AThank you.';
     window.location.href = 'mailto:reservations@blueposthotel.co.ke?subject='
-      + encodeURIComponent(subject) + '&body=' + body;
+      + encodeURIComponent('Reservation enquiry — Blue Post Hotel') + '&body=' + body;
   }
   document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click', enquire); });
 
-  update();
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* scroll-spy for pill nav */
+  var spy = {rooms:1, facilities:1, around:1, words:1};
+  var links = document.querySelectorAll('#pillnav a');
+  function setActive(id){
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  }
+  if('IntersectionObserver' in window){
+    var spyIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) setActive(en.target.id); });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(spy).forEach(function(id){
+      var el = document.getElementById(id); if(el) spyIO.observe(el);
+    });
+    var heroIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) setActive('top'); });
+    }, {rootMargin:'-30% 0px -60% 0px'});
+    heroIO.observe(document.querySelector('.hero'));
+  }
+
+  /* no GSAP or reduced motion → show everything, remove loader, done */
+  if(!hasGsap || reduce){
+    if(loader) loader.remove();
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Lenis smooth scroll, synced with GSAP ticker ---------- */
+  var lenis = null;
+  if(typeof Lenis !== 'undefined'){
+    lenis = new Lenis({duration:1.15, smoothWheel:true});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length < 2) return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      if(lenis) lenis.scrollTo(target, {offset:0, duration:1.4});
+      else target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* ---------- split headings into masked words ---------- */
+  function split(el){
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    nodes.forEach(function(node){
+      if(node.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.className = 'w';
+          var wi = document.createElement('span'); wi.className = 'wi'; wi.textContent = part;
+          w.appendChild(wi); frag.appendChild(w);
+        });
+        el.replaceChild(frag, node);
+      } else if(node.nodeType === 1){
+        split(node);
+      }
+    });
+  }
+  document.querySelectorAll('[data-split]').forEach(split);
+
+  /* ---------- intro: loader → hero ---------- */
+  var seen = false;
+  try { seen = sessionStorage.getItem('bp-seen') === '1'; } catch(e){}
+  var intro = gsap.timeline();
+  if(loader && !seen){
+    try { sessionStorage.setItem('bp-seen','1'); } catch(e){}
+    intro
+      .from('#loader img, #loader .ln, #loader .le', {y:22, opacity:0, duration:.65, stagger:.12, ease:'power3.out'})
+      .to('#loader', {yPercent:-100, duration:.85, ease:'expo.inOut', delay:.45,
+          onComplete:function(){ loader.remove(); }});
+    setTimeout(function(){ if(document.getElementById('loader')) loader.remove(); }, 4000); /* failsafe */
+  } else if(loader){
+    loader.remove();
+  }
+  intro
+    .from('.hero .bg img', {scale:1.14, duration:1.8, ease:'power2.out'}, seen ? 0 : '-=.5')
+    .from('.hero h1 .wi', {yPercent:115, duration:1.1, stagger:.07, ease:'power4.out'}, '<+.15')
+    .from('[data-intro]', {y:26, opacity:0, duration:.9, stagger:.12, ease:'power3.out'}, '<+.2');
+
+  /* ---------- hero parallax ---------- */
+  gsap.to('.hero .bg', {
+    yPercent:10, ease:'none',
+    scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}
+  });
+  gsap.to('.hero-foot', {
+    y:60, opacity:.4, ease:'none',
+    scrollTrigger:{trigger:'.hero', start:'40% top', end:'bottom top', scrub:true}
+  });
+
+  /* ---------- heading word reveals on scroll (below the fold) ---------- */
+  document.querySelectorAll('h2[data-split]').forEach(function(h){
+    gsap.from(h.querySelectorAll('.wi'), {
+      yPercent:115, duration:1, stagger:.05, ease:'power4.out',
+      scrollTrigger:{trigger:h, start:'top 86%', once:true}
+    });
+  });
+
+  /* ---------- generic reveals ---------- */
+  ScrollTrigger.batch('[data-rv]', {
+    start:'top 87%', once:true,
+    onEnter:function(batch){
+      gsap.from(batch, {y:36, opacity:0, duration:1, stagger:.1, ease:'power3.out', clearProps:'all'});
+    }
+  });
+
+  /* ---------- facility fan: deal the cards ---------- */
+  var dealX = [230, 115, 0, -115, -230];
+  gsap.from('.fitem', {
+    x:function(i){ return dealX[i]; },
+    y:'+=90', rotation:0, opacity:0,
+    duration:1.15, stagger:.08, ease:'power3.out',
+    scrollTrigger:{trigger:'#fan', start:'top 78%', once:true},
+    clearProps:'transform,opacity'
+  });
+
+  /* ---------- stats counters ---------- */
+  document.querySelectorAll('.stat .num').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-n'), 10);
+    var from = parseInt(el.getAttribute('data-from') || '0', 10);
+    var obj = {v:from};
+    gsap.to(obj, {
+      v:target, duration:1.6, ease:'power2.out',
+      snap:{v:1},
+      scrollTrigger:{trigger:el, start:'top 88%', once:true},
+      onUpdate:function(){ el.textContent = Math.round(obj.v); }
+    });
+  });
+
+  /* ---------- masonry parallax ---------- */
+  document.querySelectorAll('#masonry a').forEach(function(a, i){
+    gsap.fromTo(a.querySelector('img'),
+      {yPercent:-5},
+      {yPercent:5, ease:'none',
+       scrollTrigger:{trigger:a, start:'top bottom', end:'bottom top', scrub:true}});
+  });
+
+  /* ---------- testimonial cards entrance ---------- */
+  gsap.from('.tcard', {
+    y:50, opacity:0, duration:1, stagger:.09, ease:'power3.out',
+    scrollTrigger:{trigger:'#tcar', start:'top 85%', once:true},
+    clearProps:'opacity,transform'
+  });
+
+  /* ---------- magnetic pills (desktop) ---------- */
+  if(fine){
+    document.querySelectorAll('.pill, .tarrows button').forEach(function(el){
+      var xTo = gsap.quickTo(el, 'x', {duration:.4, ease:'power3'});
+      var yTo = gsap.quickTo(el, 'y', {duration:.4, ease:'power3'});
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width/2) * .25);
+        yTo((e.clientY - r.top - r.height/2) * .35);
+      });
+      el.addEventListener('mouseleave', function(){ xTo(0); yTo(0); });
+    });
+
+    /* ---------- cursor ring ---------- */
+    var cur = document.getElementById('cur');
+    var cx = gsap.quickTo(cur, 'x', {duration:.35, ease:'power3'});
+    var cy = gsap.quickTo(cur, 'y', {duration:.35, ease:'power3'});
+    window.addEventListener('mousemove', function(e){ cx(e.clientX); cy(e.clientY); });
+    document.addEventListener('mouseover', function(e){
+      cur.classList.toggle('on', !!e.target.closest('a, button'));
+    });
+  } else {
+    var curEl = document.getElementById('cur');
+    if(curEl) curEl.remove();
+  }
 })();
 </script>
 <!-- ARTIFACT:END -->
