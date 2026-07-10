@@ -4,8 +4,9 @@ A premium single-page redesign concept for [Blue Post Hotel](https://www.bluepos
 
 ## Design
 
-- **Palette:** warm ivory `#F2EDE2`, bronze `#A97F44`, camel `#C29B62`, warm ink `#231E15`
-- **Type:** Playfair Display (display serif) + Jost (body/UI), self-hosted woff2
+- **Palette:** Blue Post's exact brand colors from their live stylesheet — gold `#E7B315` / `#D3A33B`, dark slate `#16262E` / `#264251`, slate text `#4B565B`, light gray `#EAEDEE`
+- **Style:** modern minimal — white ground, rounded-corner hero with floating pill nav, fanned stadium facility cards, masonry gallery, interactive availability calendar
+- **Type:** Inter (headings/body) + Playfair Display (brand wordmark), self-hosted woff2
 - **Stack:** a single static `index.html` — no build step, no dependencies
 - **Imagery:** the hotel's own photography, optimized (18 MB → ~765 KB)
 
