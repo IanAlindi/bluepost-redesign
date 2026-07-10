@@ -115,20 +115,20 @@
   }
   .bp .quietlink:hover{color:var(--ink);border-color:var(--gold-deep)}
 
-  /* ============ Logo badge (white-drawn emblem needs a dark disc on light ground) ============ */
+  /* ============ Logo badge (dark-drawn emblem needs a white disc to read) ============ */
   .markbadge{
     display:inline-flex;align-items:center;justify-content:center;flex:none;
-    width:46px;height:46px;border-radius:50%;background:#16262E;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+    width:46px;height:46px;border-radius:50%;background:#FFFFFF;
+    box-shadow:inset 0 0 0 1px rgba(22,38,46,.10), 0 4px 16px rgba(22,38,46,.16);
   }
-  .markbadge img{width:66%;height:auto;display:block}
+  .markbadge img{width:72%;height:auto;display:block}
 
   /* ============ Preloader ============ */
   #loader{
     position:fixed;inset:0;z-index:200;background:var(--paper);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   }
-  #loader .markbadge{width:78px;height:78px}
+  #loader .markbadge{width:88px;height:88px;box-shadow:inset 0 0 0 1px rgba(22,38,46,.14)}
   #loader .ln{font-family:var(--serif);font-size:32px;color:var(--ink)}
   #loader .le{font-size:10px;font-weight:600;letter-spacing:.44em;text-transform:uppercase;color:var(--gold-deep)}
 
@@ -161,7 +161,7 @@
 
   .bp .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(20px,3.4vw,40px)}
   .bp .brand{display:flex;align-items:center;gap:12px}
-  .bp .brand .markbadge{width:44px;height:44px;background:rgba(22,38,46,.55);backdrop-filter:blur(8px)}
+  .bp .brand .markbadge{width:46px;height:46px}
   .bp .brand .stack{display:flex;flex-direction:column;line-height:1;gap:4px}
   .bp .brand .name{font-family:var(--serif);font-size:22px;color:var(--paper)}
   .bp .brand .subm{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
