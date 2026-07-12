@@ -383,7 +383,7 @@
     transition:transform .3s ease, background .3s ease;
   }
   .bp .wa-fab:hover{transform:translateY(-3px);background:var(--steel)}
-  .bp .wa-fab svg{width:20px;height:20px;fill:#25D366;flex:none}
+  .bp .wa-fab svg{width:20px;height:20px;fill:var(--gold);flex:none}
   .bp .wa-fab .wa-dot{
     position:absolute;top:-1px;right:0;width:12px;height:12px;border-radius:50%;
     background:#25D366;border:2.5px solid var(--paper);
@@ -440,6 +440,65 @@
     .bp .wa-fab{right:14px;bottom:14px;padding:14px 20px 14px 16px}
     .bp .wa-panel{right:14px;bottom:14px;width:calc(100vw - 28px)}
   }
+
+  /* ============ Assistant chat ============ */
+  .bp .wa-tabs{display:flex;gap:8px;background:var(--mist);padding:0 22px 16px}
+  .bp .wa-tab{
+    flex:1;padding:9px;border-radius:999px;border:1px solid var(--line);
+    background:var(--paper);font-size:12.5px;font-weight:600;color:var(--slate);
+    font-family:var(--sans);transition:background .2s,color .2s,border-color .2s;
+  }
+  .bp .wa-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bp .wa-panel.formmode .wa-chat{display:none}
+  .bp .wa-panel:not(.formmode) .wa-body{display:none}
+  .bp .wa-msgs{
+    height:min(300px, 38vh);overflow-y:auto;padding:18px 18px 6px;
+    display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;
+  }
+  .bp .m{
+    max-width:84%;padding:11px 14px;border-radius:16px;
+    font-size:13.5px;line-height:1.55;white-space:pre-line;
+  }
+  .bp .m.bot{background:var(--mist);color:var(--ink);border-bottom-left-radius:6px;align-self:flex-start}
+  .bp .m.me{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+  .bp .m .wa-go{margin-top:10px;font-size:13px;padding:11px 14px}
+  .bp .m .malt{display:block;margin-top:8px;font-size:12px;color:var(--slate)}
+  .bp .m .malt a{border-bottom:1px solid var(--line);color:var(--slate)}
+  .bp .m .malt a:hover{color:var(--ink);border-color:var(--ink)}
+  .bp .m.typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+  .bp .m.typing i{
+    width:6px;height:6px;border-radius:50%;background:var(--slate);opacity:.4;
+    animation:bp-tp 1.1s infinite;
+  }
+  .bp .m.typing i:nth-child(2){animation-delay:.18s}
+  .bp .m.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes bp-tp{0%,100%{opacity:.35;transform:translateY(0)}45%{opacity:1;transform:translateY(-3px)}}
+  .bp .m .drow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .bp .m .drow label{display:flex;flex-direction:column;gap:4px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);flex:1}
+  .bp .m .drow input{border:1px solid var(--line);border-radius:10px;padding:8px 9px;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--paper);width:100%}
+  .bp .m .dgo{
+    margin-top:10px;width:100%;border:0;border-radius:999px;background:var(--gold);
+    color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;padding:10px;
+  }
+  .bp .m .dgo:hover{background:var(--gold-deep)}
+  .bp .wa-chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 18px 4px}
+  .bp .wa-chip{
+    border:1px solid var(--line);background:var(--paper);border-radius:999px;
+    padding:8px 14px;font-size:12.5px;font-weight:500;color:var(--ink);
+    font-family:var(--sans);transition:border-color .2s, background .2s;
+  }
+  .bp .wa-chip:hover{border-color:var(--ink)}
+  .bp .wa-inrow{display:flex;gap:8px;padding:12px 18px 18px;border-top:1px solid var(--mist);margin-top:8px}
+  .bp .wa-inrow input{
+    flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;
+    font-family:var(--sans);font-size:14px;color:var(--ink);min-width:0;
+  }
+  .bp .wa-send{
+    width:42px;height:42px;border-radius:50%;background:var(--gold);border:0;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s;
+  }
+  .bp .wa-send:hover{background:var(--gold-deep)}
+  .bp .wa-send svg{width:16px;height:16px}
 
   /* ============ Responsive ============ */
   @media (max-width: 1060px){
@@ -762,8 +821,8 @@
 
   <!-- ================= WHATSAPP CONCIERGE ================= -->
   <button class="wa-fab" id="wafab" type="button" aria-haspopup="dialog" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    <span>Reserve your stay</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.2.95 4.2 2.52 5.74-.1 1.28-.5 2.7-1.4 3.86 1.9-.1 3.6-.74 4.9-1.6 1.24.42 2.6.66 3.98.66 5.5 0 10-3.9 10-8.66S17.5 3 12 3zM7.6 13.1a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+    <span>Chat with us</span>
     <span class="wa-dot" id="wadot"></span>
   </button>
 
@@ -779,6 +838,20 @@
         <button class="wa-x" id="wax" type="button" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
+      </div>
+      <div class="wa-tabs" role="tablist">
+        <button class="wa-tab active" id="watab-chat" type="button" role="tab" aria-selected="true">Assistant</button>
+        <button class="wa-tab" id="watab-form" type="button" role="tab" aria-selected="false">Quick enquiry</button>
+      </div>
+      <div class="wa-chat" id="wachat">
+        <div class="wa-msgs" id="wamsgs" role="log" aria-live="polite"></div>
+        <div class="wa-chips" id="wachips"></div>
+        <form class="wa-inrow" id="wainrow">
+          <input type="text" id="wainput" placeholder="Type a message…" autocomplete="off" aria-label="Message the assistant">
+          <button class="wa-send" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
       </div>
       <div class="wa-body">
         <div class="wa-grid">
@@ -908,6 +981,7 @@
         if(waroom.options[i].text === pref){ waroom.selectedIndex = i; break; }
       }
     }
+    setTab(pref ? 'form' : 'chat');
     waRefresh();
     waLastFocus = document.activeElement;
     wawrap.hidden = false;
@@ -916,7 +990,7 @@
       gsap.fromTo('#wapanel', {y:26, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.45, ease:'power3.out', clearProps:'all'});
       gsap.fromTo('.wa-back', {opacity:0}, {opacity:1, duration:.35, clearProps:'opacity'});
     }
-    wain.focus();
+    if(pref){ wain.focus(); } else { botGreet(); }
   }
   function waClose(){
     wawrap.hidden = true;
@@ -941,6 +1015,243 @@
       e.preventDefault();
       waOpen(b.getAttribute('data-book') || null);
     });
+  });
+
+  /* ---------- assistant: tabs ---------- */
+  var wapanel = document.getElementById('wapanel');
+  var tabChat = document.getElementById('watab-chat');
+  var tabForm = document.getElementById('watab-form');
+  function setTab(which){
+    var form = which === 'form';
+    wapanel.classList.toggle('formmode', form);
+    tabChat.classList.toggle('active', !form);
+    tabForm.classList.toggle('active', form);
+    tabChat.setAttribute('aria-selected', !form);
+    tabForm.setAttribute('aria-selected', form);
+  }
+  tabChat.addEventListener('click', function(){ setTab('chat'); botGreet(); });
+  tabForm.addEventListener('click', function(){ setTab('form'); });
+
+  /* ---------- assistant: chat engine (rule-based, fully client-side) ---------- */
+  var msgs = document.getElementById('wamsgs');
+  var chips = document.getElementById('wachips');
+  var input = document.getElementById('wainput');
+  var flow = {step:null, data:{}};
+  var greeted = false;
+
+  function scrollMsgs(){ msgs.scrollTop = msgs.scrollHeight; }
+
+  function addMsg(text, who){
+    var el = document.createElement('div');
+    el.className = 'm ' + who;
+    el.textContent = text;
+    msgs.appendChild(el);
+    scrollMsgs();
+    return el;
+  }
+
+  function botSay(text, extra, delay){
+    var tp = document.createElement('div');
+    tp.className = 'm bot typing';
+    tp.innerHTML = '<i></i><i></i><i></i>';
+    msgs.appendChild(tp); scrollMsgs();
+    setTimeout(function(){
+      tp.remove();
+      var el = addMsg(text, 'bot');
+      if(extra) el.appendChild(extra);
+      scrollMsgs();
+    }, reduce ? 0 : (delay || 550));
+  }
+
+  function setChips(list){
+    chips.innerHTML = '';
+    (list || []).forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'wa-chip'; b.textContent = c;
+      b.addEventListener('click', function(){ userSay(c); });
+      chips.appendChild(b);
+    });
+  }
+
+  var HOME_CHIPS = ['Book a room', 'Rooms', 'Dining', 'Weddings & events', 'Things to do', 'Getting here'];
+
+  function botGreet(){
+    input.focus();
+    if(greeted) return;
+    greeted = true;
+    botSay('Karibu to Blue Post! 👋 I’m the hotel assistant — I can book your stay and answer anything about the rooms, gardens or dining. How can I help?', null, 700);
+    setChips(HOME_CHIPS);
+  }
+
+  /* knowledge base */
+  var INTENTS = [
+    {id:'book', kw:['book a room','book','booking','reserve','reservation','available','availability','vacancy','stay','check in','sleep over']},
+    {id:'rooms', kw:['rooms','room','executive','superior','standard','bed','balcony','accommodation','suite']},
+    {id:'rates', kw:['rate','rates','price','prices','cost','how much','charges','ksh','kes','pay','cheap','expensive']},
+    {id:'dining', kw:['dining','food','eat','restaurant','breakfast','lunch','dinner','bar','nyama choma','choma','coffee','menu','buffet','drinks','ostrich']},
+    {id:'wedding', kw:['weddings & events','wedding','marry','ruracio','reception','event','party','birthday','photoshoot','anniversary','celebrate']},
+    {id:'conference', kw:['conference','meeting','retreat','team building','workshop','seminar','corporate','boardroom']},
+    {id:'todo', kw:['things to do','waterfall','falls','walk','animal','park','kids','children','family','curio','activities','swim','see','tour']},
+    {id:'location', kw:['getting here','where','location','directions','address','far','nairobi','drive','matatu','map','thika']},
+    {id:'contact', kw:['phone','call','email','contact','human','person','someone','agent','speak','talk to']},
+    {id:'amenities', kw:['wifi','internet','parking','car wash','barber','amenities','facilities','shop','laundry']},
+    {id:'greet', kw:['hello','hi ','hi','habari','jambo','hey','karibu','good morning','good afternoon','good evening','sasa','niaje']},
+    {id:'thanks', kw:['thank','thanks','asante','bye','goodbye','great','perfect','awesome','cool','nice one']}
+  ];
+
+  var REPLIES = {
+    rooms: 'We have 32 garden rooms in three types:\n\n• Executive — private balcony over the Chania Falls\n• Superior — separate lounge and sleeping area\n• Standard — snug rooms in the Thika Wing\n\nAll include breakfast on the terrace. Shall I book one for you?',
+    rates: 'Rates vary by room and season, so I won’t guess — the reservations team confirms the best current rate in minutes. Tell me your dates and I’ll send them over, or ask on WhatsApp directly.',
+    dining: 'You’ll eat well here! Six places to choose from: the main restaurant, the Mugithi garden bar, the Chania BBQ grounds (the nyama choma is famous), the Ostrich bar, a coffee shop and the Sergeants Bar. Sunday buffets by the river are a Thika tradition.',
+    wedding: 'Blue Post has hosted weddings for generations — ceremonies on the riverside lawns with the falls behind you, receptions under century-old trees, and catering from our own kitchens. The events team will walk you through it on WhatsApp.',
+    conference: 'We host boards, retreats and team days in quiet daylight halls, with the gardens and falls walk between sessions. Free Wi-Fi throughout. The team can send a conference package on WhatsApp.',
+    todo: 'Plenty! Both waterfalls — the Chania and the Thika — are inside the grounds, with paths to the foot of each (floodlit at night). There’s the animal park the kids love, riverside lawns, and a curio shop for souvenirs.',
+    location: 'We’re off the Thika Superhighway at the Chania bridge, Thika — about 40 minutes’ drive from Nairobi. Any Thika-bound matatu passes right by. Free parking and a car wash while you lunch!',
+    contact: 'You can reach the team any time:\n\n• Call +254 721 578 245 or +254 725 999 538\n• Email reservations@blueposthotel.co.ke\n\nOr tap below and I’ll connect you on WhatsApp.',
+    amenities: 'Free high-speed Wi-Fi throughout, ample parking, a car wash, a barber, and an African curio shop by the entrance. And of course: lawns, two waterfalls and the animal park.',
+    greet: 'Karibu! 😊 How can I help — a booking, or a question about the hotel?',
+    thanks: 'Karibu sana! We’ll see you between the waterfalls. 🌿',
+    fallback: 'I’m still learning, so I may have missed that. I can help with bookings, rooms, dining, weddings, conferences and directions — or connect you straight to the team on WhatsApp.'
+  };
+
+  function waLinkExtra(label){
+    var extra = document.createElement('a');
+    extra.className = 'wa-go';
+    extra.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hello Blue Post! I have a question.');
+    extra.target = '_blank'; extra.rel = 'noopener';
+    extra.textContent = label || 'Chat on WhatsApp';
+    return extra;
+  }
+
+  function detect(text){
+    var t = ' ' + text.toLowerCase().trim() + ' ';
+    var best = null, bestScore = 0;
+    INTENTS.forEach(function(it){
+      var score = 0;
+      it.kw.forEach(function(k){ if(t.indexOf(k) !== -1) score += k.length > 5 ? 2 : 1; });
+      if(score > bestScore){ bestScore = score; best = it.id; }
+    });
+    return best;
+  }
+
+  /* booking flow (slot filling) */
+  function startFlow(){
+    flow = {step:'dates', data:{}};
+    var box = document.createElement('span');
+    var row = document.createElement('span'); row.className = 'drow';
+    var l1 = document.createElement('label'); l1.textContent = 'Check in';
+    var d1 = document.createElement('input'); d1.type = 'date';
+    var l2 = document.createElement('label'); l2.textContent = 'Check out';
+    var d2 = document.createElement('input'); d2.type = 'date';
+    var t0 = new Date(); t0.setDate(t0.getDate() + 1);
+    var t1 = new Date(t0.getTime() + 864e5);
+    d1.value = isoD(t0); d1.min = isoD(new Date());
+    d2.value = isoD(t1); d2.min = isoD(t0);
+    l1.appendChild(d1); l2.appendChild(d2);
+    row.appendChild(l1); row.appendChild(l2);
+    var go = document.createElement('button'); go.type = 'button'; go.className = 'dgo'; go.textContent = 'Confirm dates';
+    go.addEventListener('click', function(){
+      var s = parseD(d1.value), e = parseD(d2.value);
+      if(!(e > s)){ e = new Date(s.getTime() + 864e5); d2.value = isoD(e); }
+      flow.data.checkin = d1.value; flow.data.checkout = d2.value;
+      flow.step = 'room';
+      addMsg(prettyD(s) + ' → ' + prettyD(e), 'me');
+      botSay('Lovely. Which room would you like?');
+      setChips(['Executive', 'Superior', 'Standard', 'Any room']);
+    });
+    box.appendChild(row); box.appendChild(go);
+    botSay('Wonderful — let’s plan your stay. When would you like to come?', box);
+    setChips([]);
+  }
+
+  function finishFlow(){
+    /* sync into the quick-enquiry form so both stay consistent */
+    wain.value = flow.data.checkin; waout.value = flow.data.checkout;
+    for(var i = 0; i < waroom.options.length; i++){
+      if(waroom.options[i].text === flow.data.room){ waroom.selectedIndex = i; break; }
+    }
+    wag.value = flow.data.guests;
+    waname.value = flow.data.name || '';
+    waRefresh();
+    var m = waMessage();
+    var s = parseD(wain.value), e = parseD(waout.value);
+    var extra = document.createElement('span');
+    var go = document.createElement('a');
+    go.className = 'wa-go'; go.href = wago.href; go.target = '_blank'; go.rel = 'noopener';
+    go.textContent = 'Confirm on WhatsApp';
+    var alt = document.createElement('span'); alt.className = 'malt';
+    var mail = document.createElement('a');
+    mail.href = 'mailto:' + WA_EMAIL + '?subject=' + encodeURIComponent('Reservation enquiry — Blue Post Hotel') + '&body=' + encodeURIComponent(m.text);
+    mail.textContent = 'or send by email instead';
+    alt.appendChild(mail);
+    extra.appendChild(go); extra.appendChild(alt);
+    botSay('Here’s your booking:\n\n• ' + prettyD(s) + ' → ' + prettyD(e) + ' (' + m.nights + (m.nights === 1 ? ' night' : ' nights') + ')\n• ' + waroom.value + ' · ' + wag.value + ' guest' + (wag.value === '1' ? '' : 's') + (flow.data.name ? '\n• Name: ' + flow.data.name : '') + '\n\nOne tap and it lands with reservations — they’ll confirm availability and the best rate right away.', extra, 650);
+    setChips(['Change details', 'Ask something else']);
+    flow = {step:null, data:{}};
+  }
+
+  function handleFlow(text){
+    if(flow.step === 'dates'){
+      var it0 = detect(text);
+      if(it0 && it0 !== 'book' && REPLIES[it0]) botSay(REPLIES[it0]);
+      botSay('When you’re ready, pick your dates above and tap Confirm.', null, 900);
+      return true;
+    }
+    if(flow.step === 'name' && text.indexOf('?') !== -1){
+      var it1 = detect(text);
+      botSay(REPLIES[it1] || REPLIES.fallback);
+      botSay('And the name for the enquiry? (or tap Skip)', null, 950);
+      setChips(['Skip']);
+      return true;
+    }
+    if(flow.step === 'room'){
+      var r = ['Executive', 'Superior', 'Standard', 'Any room'].filter(function(x){ return text.toLowerCase().indexOf(x.toLowerCase().split(' ')[0]) !== -1; })[0];
+      if(!r){ botSay('Which room shall I put down?'); setChips(['Executive', 'Superior', 'Standard', 'Any room']); return true; }
+      flow.data.room = r; flow.step = 'guests';
+      botSay('And how many guests?');
+      setChips(['1', '2', '3', '4', '5+']);
+      return true;
+    }
+    if(flow.step === 'guests'){
+      var g = (text.match(/\d\+?|5\+/) || ['2'])[0];
+      flow.data.guests = g;
+      flow.step = 'name';
+      botSay('Almost done! What name should I put on the enquiry? (or tap Skip)');
+      setChips(['Skip']);
+      return true;
+    }
+    if(flow.step === 'name'){
+      if(text.toLowerCase() !== 'skip') flow.data.name = text.replace(/[^\p{L}\s.'-]/gu, '').trim().slice(0, 40);
+      finishFlow();
+      return true;
+    }
+    return false;
+  }
+
+  function userSay(text){
+    if(!text.trim()) return;
+    addMsg(text, 'me');
+    input.value = '';
+    if(text === 'Change details'){ setTab('form'); setChips(HOME_CHIPS); return; }
+    if(text === 'Ask something else'){ botSay('Of course — what would you like to know?'); setChips(HOME_CHIPS); return; }
+    if(handleFlow(text)) return;
+    var intent = detect(text);
+    if(intent === 'book'){ startFlow(); return; }
+    if(intent === 'rooms'){ botSay(REPLIES.rooms); setChips(['Book a room', 'Rates', 'Things to do']); return; }
+    if(intent === 'rates'){ botSay(REPLIES.rates, waLinkExtra('Ask rates on WhatsApp')); setChips(['Book a room']); return; }
+    if(intent && REPLIES[intent]){
+      var extra = (intent === 'contact' || intent === 'wedding' || intent === 'conference') ? waLinkExtra() : null;
+      botSay(REPLIES[intent], extra);
+      setChips(intent === 'thanks' ? HOME_CHIPS : ['Book a room'].concat(HOME_CHIPS.slice(1, 4)));
+      return;
+    }
+    botSay(REPLIES.fallback, waLinkExtra('Talk to the team'));
+    setChips(HOME_CHIPS);
+  }
+
+  document.getElementById('wainrow').addEventListener('submit', function(e){
+    e.preventDefault();
+    userSay(input.value);
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
