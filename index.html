@@ -259,29 +259,49 @@
   .bp .fac .head h2{text-align:right}
   .bp .fan{
     display:flex;justify-content:center;align-items:flex-end;
-    margin-top:clamp(44px,6vw,80px);padding-bottom:48px;
+    margin-top:clamp(44px,6vw,80px);padding-bottom:clamp(84px,9vw,116px);
   }
   .bp .fitem{
     --r:0deg; --y:0px;
     position:relative;flex:none;width:clamp(150px,16.5vw,210px);
-    border-radius:999px;overflow:hidden;isolation:isolate;box-shadow:var(--shadow);
     transform:rotate(var(--r)) translateY(var(--y));
     transition:transform .5s cubic-bezier(.2,.6,.2,1);
   }
-  .bp .fitem:hover{transform:rotate(var(--r)) translateY(calc(var(--y) - 16px));z-index:9}
-  .bp .fitem img{height:clamp(280px,30vw,350px);width:100%;object-fit:cover}
-  .bp .fitem.c img{height:clamp(330px,34vw,410px)}
-  .bp .fitem::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(22,38,46,.55), transparent 42%)}
-  .bp .fitem figcaption{
-    position:absolute;left:0;right:0;bottom:24px;z-index:2;text-align:center;
-    color:#fff;font-size:13.5px;font-weight:500;
+  .bp .fitem:hover{transform:rotate(var(--r)) translateY(calc(var(--y) - 14px));z-index:9}
+  .bp .fitem .ph{
+    display:block;position:relative;border-radius:999px;overflow:hidden;
+    isolation:isolate;box-shadow:var(--shadow);
   }
-  .bp .f1{--r:-10deg;--y:42px;z-index:1;margin-right:-24px}
-  .bp .f2{--r:-5deg;--y:13px;z-index:2;margin-right:-24px}
+  .bp .fitem img{
+    height:clamp(280px,30vw,350px);width:100%;object-fit:cover;
+    filter:saturate(.8) sepia(.12) contrast(1.03);
+    transition:filter .7s ease, transform 1.4s cubic-bezier(.2,.6,.2,1);
+  }
+  .bp .fitem.c img{height:clamp(330px,34vw,410px)}
+  .bp .fitem:hover img{filter:saturate(1) sepia(0) contrast(1);transform:scale(1.05)}
+  .bp .fitem .ph::after{
+    content:"";position:absolute;inset:10px;border-radius:999px;z-index:2;
+    border:1px solid rgba(255,255,255,.55);pointer-events:none;
+    transition:border-color .5s ease;
+  }
+  .bp .fitem:hover .ph::after{border-color:var(--gold)}
+  .bp .fitem figcaption{
+    margin-top:20px;text-align:center;
+    transform:rotate(calc(-1 * var(--r)));
+    color:var(--ink);font-size:10.5px;font-weight:600;
+    letter-spacing:.24em;text-transform:uppercase;
+  }
+  .bp .fitem figcaption i{
+    display:block;font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:15px;letter-spacing:.04em;text-transform:none;
+    color:var(--gold-deep);margin-bottom:7px;
+  }
+  .bp .f1{--r:-8deg;--y:36px;z-index:1;margin-right:-22px}
+  .bp .f2{--r:-4deg;--y:11px;z-index:2;margin-right:-22px}
   .bp .fitem.c{z-index:3}
-  .bp .f4{--r:5deg;--y:13px;z-index:2;margin-left:-24px}
-  .bp .f5{--r:10deg;--y:42px;z-index:1;margin-left:-24px}
-  .bp .fac .more{text-align:center;margin-top:28px}
+  .bp .f4{--r:4deg;--y:11px;z-index:2;margin-left:-22px}
+  .bp .f5{--r:8deg;--y:36px;z-index:1;margin-left:-22px}
+  .bp .fac .more{text-align:center;margin-top:34px}
 
   /* ============ Around ============ */
   .bp .around .head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4vw,60px);align-items:end}
@@ -518,7 +538,7 @@
     .bp .stat:nth-child(-n+2){border-top:0}
   }
   @media (max-width: 760px){
-    .bp .fan{justify-content:flex-start;overflow-x:auto;gap:12px;padding-inline:4vw;scrollbar-width:none}
+    .bp .fan{justify-content:flex-start;overflow-x:auto;gap:16px;padding-inline:4vw;padding-bottom:24px;scrollbar-width:none}
     .bp .fan::-webkit-scrollbar{display:none}
     .bp .fitem{--r:0deg;--y:0px;margin:0!important;width:180px}
     .bp .masonry{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
@@ -664,24 +684,24 @@
     </div>
     <div class="fan" id="fan">
       <figure class="fitem f1">
-        <img src="assets/img/buffet.jpg" alt="The buffet line at the garden restaurant">
-        <figcaption>Garden Restaurant</figcaption>
+        <span class="ph"><img src="assets/img/buffet.jpg" alt="The buffet line at the garden restaurant"></span>
+        <figcaption><i>№ 01</i>Garden Restaurant</figcaption>
       </figure>
       <figure class="fitem f2">
-        <img src="assets/img/conference.jpg" alt="A conference hall set for a meeting">
-        <figcaption>Conference Halls</figcaption>
+        <span class="ph"><img src="assets/img/conference.jpg" alt="A conference hall set for a meeting"></span>
+        <figcaption><i>№ 02</i>Conference Halls</figcaption>
       </figure>
       <figure class="fitem c">
-        <img src="assets/img/falls.jpg" alt="Chania Falls dropping into the pool below">
-        <figcaption>The Waterfalls</figcaption>
+        <span class="ph"><img src="assets/img/falls.jpg" alt="Chania Falls dropping into the pool below"></span>
+        <figcaption><i>№ 03</i>The Waterfalls</figcaption>
       </figure>
       <figure class="fitem f4">
-        <img src="assets/img/gardens.jpg" alt="Garden seating under umbrellas on the lawns">
-        <figcaption>The Lawns</figcaption>
+        <span class="ph"><img src="assets/img/gardens.jpg" alt="Garden seating under umbrellas on the lawns"></span>
+        <figcaption><i>№ 04</i>The Lawns</figcaption>
       </figure>
       <figure class="fitem f5">
-        <img src="assets/img/terrace.jpg" alt="The terrace overlooking the falls">
-        <figcaption>Falls Terrace</figcaption>
+        <span class="ph"><img src="assets/img/terrace.jpg" alt="The terrace overlooking the falls"></span>
+        <figcaption><i>№ 05</i>Falls Terrace</figcaption>
       </figure>
     </div>
     <div class="more" data-rv>
