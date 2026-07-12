@@ -373,6 +373,74 @@
     font-size:13px;color:var(--slate);
   }
 
+  /* ============ WhatsApp booking concierge ============ */
+  .bp .wa-fab{
+    position:fixed;right:22px;bottom:22px;z-index:90;
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--ink);color:#fff;border:0;border-radius:999px;
+    padding:15px 24px 15px 19px;font-size:14px;font-weight:500;font-family:var(--sans);
+    box-shadow:0 18px 44px -12px rgba(22,38,46,.5);
+    transition:transform .3s ease, background .3s ease;
+  }
+  .bp .wa-fab:hover{transform:translateY(-3px);background:var(--steel)}
+  .bp .wa-fab svg{width:20px;height:20px;fill:#25D366;flex:none}
+  .bp .wa-fab .wa-dot{
+    position:absolute;top:-1px;right:0;width:12px;height:12px;border-radius:50%;
+    background:#25D366;border:2.5px solid var(--paper);
+  }
+  .bp .wa-fab .wa-dot.off{background:var(--gold)}
+  .bp .wa-wrap{position:fixed;inset:0;z-index:95}
+  .bp .wa-wrap[hidden]{display:none}
+  .bp .wa-back{position:absolute;inset:0;background:rgba(22,38,46,.45);backdrop-filter:blur(3px)}
+  .bp .wa-panel{
+    position:absolute;right:22px;bottom:22px;width:min(400px, calc(100vw - 28px));
+    max-height:calc(100vh - 44px);overflow:auto;
+    background:var(--paper);border-radius:24px;transform-origin:bottom right;
+    box-shadow:0 44px 90px -30px rgba(22,38,46,.55);
+  }
+  .bp .wa-head{display:flex;align-items:center;gap:13px;padding:20px 22px;background:var(--mist)}
+  .bp .wa-title{font-family:var(--serif);font-size:21px;line-height:1.1}
+  .bp .wa-status{font-size:12px;color:var(--slate);display:flex;align-items:center;gap:7px;margin-top:4px}
+  .bp .wa-status i{width:8px;height:8px;border-radius:50%;background:#25D366;flex:none}
+  .bp .wa-status.off i{background:var(--gold-deep)}
+  .bp .wa-x{
+    margin-left:auto;width:34px;height:34px;border-radius:50%;flex:none;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bp .wa-x svg{width:13px;height:13px}
+  .bp .wa-x:hover{border-color:var(--ink)}
+  .bp .wa-body{padding:20px 22px 22px}
+  .bp .wa-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bp .wa-body label{
+    display:flex;flex-direction:column;gap:6px;
+    font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);
+  }
+  .bp .wa-body input,.bp .wa-body select{
+    border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+    font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper);width:100%;
+  }
+  .bp .wa-name{margin-top:12px}
+  .bp .wa-sum{
+    margin-top:14px;font-size:13px;color:var(--slate);
+    background:var(--mist);border-radius:12px;padding:11px 14px;
+  }
+  .bp .wa-sum b{color:var(--ink);font-weight:600}
+  .bp .wa-go{
+    margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:#25D366;color:#fff;border-radius:999px;padding:15px;
+    font-weight:600;font-size:15px;transition:background .25s ease;
+  }
+  .bp .wa-go:hover{background:#1DA851}
+  .bp .wa-go svg{width:19px;height:19px;fill:currentColor}
+  .bp .wa-alt{margin-top:13px;text-align:center;font-size:12.5px;color:var(--slate)}
+  .bp .wa-alt a{color:var(--slate);border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+  .bp .wa-alt a:hover{color:var(--ink);border-color:var(--ink)}
+  @media (max-width:560px){
+    .bp .wa-fab{right:14px;bottom:14px;padding:14px 20px 14px 16px}
+    .bp .wa-panel{right:14px;bottom:14px;width:calc(100vw - 28px)}
+  }
+
   /* ============ Responsive ============ */
   @media (max-width: 1060px){
     .bp .pillnav{display:none}
@@ -496,21 +564,21 @@
           <h3>Executive</h3>
           <p class="desc">Private balconies over the Chania — fall asleep and wake to the sound
             of the river.</p>
-          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke?subject=Executive%20room%20enquiry">Reserve Executive</a>
+          <a class="quietlink" href="#" data-book="Executive">Reserve Executive</a>
         </article>
         <article class="roomcard" data-rv>
           <div class="ph"><img src="assets/img/room-exec.jpg" alt="Superior room with a wide bed and warm lamplight"></div>
           <div class="meta">Lounge &amp; sleeping area · 2–3 guests</div>
           <h3>Superior</h3>
           <p class="desc">A separate lounge to spread out in after a long lunch under the trees.</p>
-          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke?subject=Superior%20room%20enquiry">Reserve Superior</a>
+          <a class="quietlink" href="#" data-book="Superior">Reserve Superior</a>
         </article>
         <article class="roomcard" data-rv>
           <div class="ph"><img src="assets/img/room-superior.jpg" alt="Standard room in the Thika Wing"></div>
           <div class="meta">Thika Wing · 1–2 guests</div>
           <h3>Standard</h3>
           <p class="desc">Snug, quiet rooms — everything you need for a night on the road north.</p>
-          <a class="quietlink" href="mailto:reservations@blueposthotel.co.ke?subject=Standard%20room%20enquiry">Reserve Standard</a>
+          <a class="quietlink" href="#" data-book="Standard">Reserve Standard</a>
         </article>
       </div>
     </div>
@@ -692,6 +760,61 @@
     </div>
   </footer>
 
+  <!-- ================= WHATSAPP CONCIERGE ================= -->
+  <button class="wa-fab" id="wafab" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span>Reserve your stay</span>
+    <span class="wa-dot" id="wadot"></span>
+  </button>
+
+  <div class="wa-wrap" id="wawrap" role="dialog" aria-modal="true" aria-label="Reservation enquiry" hidden>
+    <div class="wa-back" id="waback"></div>
+    <div class="wa-panel" id="wapanel">
+      <div class="wa-head">
+        <span class="markbadge"><img src="assets/img/logo-mark.png" alt=""></span>
+        <div>
+          <div class="wa-title">Reservations</div>
+          <div class="wa-status" id="wastatus"><i></i><span id="wastatustext">We're online — replies in minutes</span></div>
+        </div>
+        <button class="wa-x" id="wax" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="wa-body">
+        <div class="wa-grid">
+          <label>Check in<input type="date" id="wain"></label>
+          <label>Check out<input type="date" id="waout"></label>
+          <label>Room
+            <select id="waroom">
+              <option>Executive</option>
+              <option>Superior</option>
+              <option>Standard</option>
+              <option>Any room</option>
+            </select>
+          </label>
+          <label>Guests
+            <select id="wag">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5+</option>
+            </select>
+          </label>
+        </div>
+        <label class="wa-name">Your name (optional)<input type="text" id="waname" placeholder="e.g. Wanjiru" autocomplete="name"></label>
+        <div class="wa-sum" id="wasum"></div>
+        <a class="wa-go" id="wago" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Continue on WhatsApp
+        </a>
+        <div class="wa-alt">
+          <a href="#" id="wamail">Send by email instead</a> · <a href="tel:+254721578245">Call +254 721 578 245</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script src="assets/js/gsap.min.js"></script>
@@ -719,16 +842,106 @@
   document.getElementById('tprev').addEventListener('click', function(){ tcar.scrollBy({left:-330, behavior:'smooth'}); });
   document.getElementById('tnext').addEventListener('click', function(){ tcar.scrollBy({left:330, behavior:'smooth'}); });
 
-  function enquire(){
-    var s = new Date(); s.setDate(s.getDate() + 1);
-    var e = new Date(s.getTime() + 864e5);
-    function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-    var body = 'Hello Blue Post,%0D%0A%0D%0AI would like to enquire about availability:%0D%0A'
-      + 'Check in: ' + iso(s) + '%0D%0ACheck out: ' + iso(e) + '%0D%0AGuests: 2%0D%0A%0D%0AThank you.';
-    window.location.href = 'mailto:reservations@blueposthotel.co.ke?subject='
-      + encodeURIComponent('Reservation enquiry — Blue Post Hotel') + '&body=' + body;
+  /* ---------- WhatsApp booking concierge ---------- */
+  var WA_NUMBER = '254721578245';                       /* reservations line — swap for a WhatsApp Business number when ready */
+  var WA_EMAIL = 'reservations@blueposthotel.co.ke';
+  var wawrap = document.getElementById('wawrap');
+  var wafab = document.getElementById('wafab');
+  var wain = document.getElementById('wain'), waout = document.getElementById('waout');
+  var waroom = document.getElementById('waroom'), wag = document.getElementById('wag');
+  var waname = document.getElementById('waname'), wasum = document.getElementById('wasum');
+  var wago = document.getElementById('wago');
+
+  function isoD(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function prettyD(d){ return d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'}); }
+  function parseD(v){ var p = v.split('-'); return new Date(+p[0], p[1]-1, +p[2]); }
+
+  var t0 = new Date(); t0.setDate(t0.getDate() + 1);
+  var t1 = new Date(t0.getTime() + 864e5);
+  wain.value = isoD(t0); wain.min = isoD(new Date());
+  waout.value = isoD(t1); waout.min = isoD(t0);
+
+  function waMessage(){
+    var s = parseD(wain.value), e = parseD(waout.value);
+    var n = Math.max(1, Math.round((e - s) / 864e5));
+    var lines = ['Hello Blue Post! I would like to enquire about a stay:', '',
+      '• Check-in: ' + prettyD(s),
+      '• Check-out: ' + prettyD(e),
+      '• Nights: ' + n,
+      '• Room: ' + waroom.value,
+      '• Guests: ' + wag.value];
+    var nm = waname.value.trim();
+    lines.push('', nm ? 'Asante, ' + nm : 'Asante!');
+    return {text: lines.join('\n'), nights: n};
   }
-  document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click', enquire); });
+
+  function waRefresh(){
+    var s = parseD(wain.value), e = parseD(waout.value);
+    if(!(e > s)){ e = new Date(s.getTime() + 864e5); waout.value = isoD(e); }
+    waout.min = isoD(new Date(s.getTime() + 864e5));
+    var m = waMessage();
+    wasum.innerHTML = '<b>' + m.nights + (m.nights === 1 ? ' night' : ' nights') + '</b> · '
+      + waroom.value + ' · ' + wag.value + ' guest' + (wag.value === '1' ? '' : 's');
+    wago.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(m.text);
+  }
+  [wain, waout, waroom, wag, waname].forEach(function(el){
+    el.addEventListener('change', waRefresh);
+    el.addEventListener('input', waRefresh);
+  });
+
+  /* Nairobi business hours → status dot + copy */
+  (function(){
+    var h = 9;
+    try{ h = Number(new Intl.DateTimeFormat('en-GB', {hour:'numeric', hour12:false, timeZone:'Africa/Nairobi'}).format(new Date())); }catch(err){}
+    var online = h >= 7 && h < 21;
+    var st = document.getElementById('wastatus');
+    document.getElementById('wastatustext').textContent = online
+      ? "We're online — replies in minutes"
+      : "We'll reply first thing in the morning";
+    if(!online){ st.classList.add('off'); document.getElementById('wadot').classList.add('off'); }
+  })();
+
+  var waLastFocus = null;
+  function waOpen(pref){
+    if(pref){
+      for(var i = 0; i < waroom.options.length; i++){
+        if(waroom.options[i].text === pref){ waroom.selectedIndex = i; break; }
+      }
+    }
+    waRefresh();
+    waLastFocus = document.activeElement;
+    wawrap.hidden = false;
+    wafab.setAttribute('aria-expanded', 'true');
+    if(hasGsap && !reduce){
+      gsap.fromTo('#wapanel', {y:26, opacity:0, scale:.96}, {y:0, opacity:1, scale:1, duration:.45, ease:'power3.out', clearProps:'all'});
+      gsap.fromTo('.wa-back', {opacity:0}, {opacity:1, duration:.35, clearProps:'opacity'});
+    }
+    wain.focus();
+  }
+  function waClose(){
+    wawrap.hidden = true;
+    wafab.setAttribute('aria-expanded', 'false');
+    if(waLastFocus && waLastFocus.focus) waLastFocus.focus();
+  }
+  wafab.addEventListener('click', function(){ wawrap.hidden ? waOpen() : waClose(); });
+  document.getElementById('wax').addEventListener('click', waClose);
+  document.getElementById('waback').addEventListener('click', waClose);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !wawrap.hidden) waClose(); });
+
+  document.getElementById('wamail').addEventListener('click', function(e){
+    e.preventDefault();
+    var m = waMessage();
+    window.location.href = 'mailto:' + WA_EMAIL
+      + '?subject=' + encodeURIComponent('Reservation enquiry — Blue Post Hotel')
+      + '&body=' + encodeURIComponent(m.text);
+  });
+
+  document.querySelectorAll('[data-book]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      waOpen(b.getAttribute('data-book') || null);
+    });
+  });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
